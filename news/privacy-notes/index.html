@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日志政策说明 - 记录范围、保留期限与不记录的内容</title>
+<meta name="description" content="做加速服务绕不开日志话题。说明我们保留哪四类数据、分别保留多久、为什么必须保留，以及技术上为什么不记录访问目标域名与页面内容。">
+<meta name="keywords" content="日志政策,隐私保护,加速器日志,不记录域名">
+<meta name="author" content="宝贝云官方站点">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="revisit-after" content="3 days">
+<link rel="canonical" href="https://baobeiyunjc.com.cn/news/privacy-notes/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="宝贝云">
+<meta property="og:title" content="日志政策说明 - 记录范围、保留期限与不记录的内容">
+<meta property="og:description" content="做加速服务绕不开日志话题。说明我们保留哪四类数据、分别保留多久、为什么必须保留，以及技术上为什么不记录访问目标域名与页面内容。">
+<meta property="og:url" content="https://baobeiyunjc.com.cn/news/privacy-notes/">
+<meta property="og:image" content="https://baobeiyunjc.com.cn/assets/cover-privacy.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="日志政策说明 - 记录范围、保留期限与不记录的内容">
+<meta name="twitter:description" content="做加速服务绕不开日志话题。说明我们保留哪四类数据、分别保留多久、为什么必须保留，以及技术上为什么不记录访问目标域名与页面内容。">
+<meta name="theme-color" content="#141a33">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<link rel="preload" as="style" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<meta property="article:published_time" content="2026-01-02">
+<meta property="article:modified_time" content="2026-01-05">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "宝贝云", "alternateName": "Baobei Cloud", "url": "https://baobeiyunjc.com.cn/", "logo": "https://baobeiyunjc.com.cn/assets/icon-512.png", "email": "service@baobeiyunjc.com.cn", "telephone": "400-916-8270", "foundingDate": "2020-05-18", "description": "宝贝云是面向跨境办公、海外联机与流媒体访问的网络加速服务提供商。", "contactPoint": {"@type": "ContactPoint", "telephone": "400-916-8270", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://baobeiyunjc.com.cn/"}, {"@type": "ListItem", "position": 2, "name": "资讯中心", "item": "https://baobeiyunjc.com.cn/news/"}, {"@type": "ListItem", "position": 3, "name": "公告", "item": "https://baobeiyunjc.com.cn/news/"}, {"@type": "ListItem", "position": 4, "name": "我们记录了什么，又刻意没记录什么：日志范围的取舍", "item": "https://baobeiyunjc.com.cn/news/privacy-notes/"}]}, {"@type": "NewsArticle", "headline": "我们记录了什么，又刻意没记录什么：日志范围的取舍", "description": "做加速服务绕不开日志话题。说明我们保留哪四类数据、分别保留多久、为什么必须保留，以及技术上为什么不记录访问目标域名与页面内容。", "datePublished": "2026-01-02", "dateModified": "2026-01-05", "image": ["https://baobeiyunjc.com.cn/assets/cover-privacy.jpg"], "author": {"@type": "Organization", "name": "宝贝云"}, "publisher": {"@type": "Organization", "name": "宝贝云", "logo": {"@type": "ImageObject", "url": "https://baobeiyunjc.com.cn/assets/icon-512.png"}}, "mainEntityOfPage": "https://baobeiyunjc.com.cn/news/privacy-notes/", "articleSection": "公告", "inLanguage": "zh-CN", "wordCount": 2088}]}</script>
+</head>
+<body>
+<a id="top"></a>
+<header class="head">
+  <div class="topbar" role="complementary" aria-label="站点公告">
+    <span class="ad-tagline">广告</span>
+    <p>新用户注册即送 <b>3 天专线体验 + 2GB 流量</b>，一个账号覆盖 Windows / macOS / 安卓 / iOS / 路由器全平台。</p>
+    <a class="tb-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+    <button class="tb-close" type="button" aria-label="关闭公告栏">&times;</button>
+  </div>
+
+  <nav class="nav" aria-label="主导航"><div class="wrap head-in">
+    <a class="logo" href="/" aria-label="宝贝云首页"><img src="../../assets/logo.png" alt="宝贝云标识" width="34" height="34" fetchpriority="high"><span class="logo-tx">宝贝云<i>BAOBEI CLOUD</i></span></a>
+    <div class="menu" id="menu">
+      <a href="/">首页</a>
+      <a href="../../download/">下载中心</a>
+      <a href="../../features/">功能特性</a>
+      <a href="../../pricing/">资费套餐</a>
+      <a href="../../speedtest/">线路自检</a>
+      <a href="../../status/">节点状态</a>
+      <a href="../../guide/">使用教程</a>
+      <a href="../../news/" aria-current="page">资讯</a>
+      <a href="../../support/">帮助中心</a>
+      <a href="../../about/">关于</a>
+    </div>
+    <a class="menu-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费体验</a>
+    <button class="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div></nav>
+</header>
+<main id="main">
+<section class="phead"><div class="wrap">
+  <p class="kicker">公告</p>
+  <h1>我们记录了什么，又刻意没记录什么：日志范围的取舍</h1>
+  <p>做加速服务绕不开日志话题。说明我们保留哪四类数据、分别保留多久、为什么必须保留，以及技术上为什么不记录访问目标域名与页面内容。</p>
+</div></section>
+<div class="wrap"><nav class="crumb" aria-label="面包屑导航"><a href="/">首页</a><span aria-hidden="true">/</span><a href="../../news/">资讯中心</a><span aria-hidden="true">/</span><span aria-current="page">我们记录了什么，又刻意没记录什么：日志范围的取舍</span></nav></div>
+<section class="sec"><div class="wrap article-wrap"><div class="art">
+  <figure class="cover"><img src="../../assets/cover-privacy.jpg" width="1200" height="480" alt="我们记录了什么，又刻意没记录什么：日志范围的取舍" fetchpriority="high"></figure>
+  <p class="meta"><span>发布于 2026-01-02</span><span>更新于 2026-01-05</span><span>公告</span></p>
+  <div class="toc"><p>本文内容</p><ol><li>为什么日志这个话题值得认真说</li><li>我们保留的四类数据</li><li>为什么必须保留这四类</li><li>不记录目标域名的技术原因</li><li>诊断报告里有什么</li><li>你能做什么</li></ol></div>
+  <p>用加速服务的人，几乎都会问一句"你们记不记录我访问了什么"。这个问题值得认真回答，而不是用一句"绝对不记录"带过。原因很简单：任何服务都需要记录一些东西才能运转，关键是记录什么、为什么记录、保留多久。</p>
+
+<h2>我们保留的四类数据</h2>
+<div class="tbl">
+<table>
+<thead><tr><th>数据类型</th><th>内容</th><th>保留期</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>账号信息</td><td>邮箱、密码哈希、注册时间</td><td>账号存续期间</td><td>登录与账号安全</td></tr>
+<tr><td>登录记录</td><td>时间、IP 归属地、客户端版本</td><td>30 天</td><td>异常登录识别、版本兼容排查</td></tr>
+<tr><td>设备记录</td><td>设备标识哈希、并发数</td><td>30 天</td><td>控制五台并发额度</td></tr>
+<tr><td>用量记录</td><td>周期内总流量、按应用分类的用量</td><td>12 个月</td><td>计费、流量提醒</td></tr>
+</tbody>
+</table>
+</div>
+<p>注意第四行里的"按应用分类"。这里记录的是"某个程序用了多少流量"，不包括它访问了什么地址。分类依据是程序的进程名，在你本机生成后只上传汇总数值。</p>
+
+<h2>为什么必须保留这四类</h2>
+<p>前三类是账号体系的必需品。没有登录记录，多设备异常登录就无法识别；没有设备记录，五台并发额度就无法执行。</p>
+<p>第四类是计费依据。用户对流量消耗有疑问时，只能靠这份记录来核对，否则纠纷无法解决。</p>
+<p>这四类数据的共同点是：<strong>它们都不描述你的访问对象</strong>。知道"某用户今天用了 3.2GB"，与知道"某用户访问了什么网站"是两件完全不同的事。</p>
+
+<h2>不记录目标域名的技术原因</h2>
+<p>从技术上说不记录目标域名是有代价的——它让线路侧无法做按域名的精细调度，也无法快速定位"某站点在链路上出问题"的情况。我们仍然选择不记录，原因是记录的成本与风险不成比例。</p>
+<p>具体做法：在转发层只保留连接元数据（时间戳、字节数、出口标识），出站请求的目标域名在解析完成后即被丢弃，不落盘、不进内存缓冲区。</p>
+<p>需要说明的是，线路所经的机房侧网络设备会按各自的合规要求保留流量元数据。这一部分不在我们的直接控制范围内，但我们在与机房的数据处理约定中明确要求其最小化保留。</p>
+
+<h2>诊断报告里有什么</h2>
+<p>诊断报告是一个独立机制，与上面的日志体系无关：</p>
+<ul>
+  <li><strong>包含：</strong>系统网络栈参数、到各线路分组的路由追踪、DNS 解析结果（域名与解析 IP）、60 秒窗口的丢包与抖动统计、连接命中的分流规则。</li>
+  <li><strong>不包含：</strong>访问过的完整网址、页面内容、账号密码、支付信息。</li>
+  <li><strong>生成方式：</strong>全在本地完成，只有你主动提交工单时才会上传。</li>
+  <li><strong>保留期：</strong>工单关闭后 90 天自动清除。</li>
+</ul>
+<p>报告里的 DNS 解析结果包含域名，这是排查解析类问题的必需信息。如果你对某些域名敏感，可以在导出前使用报告生成界面的"排除域名"选项，只保留解析失败的条目。</p>
+
+<h2>你能做什么</h2>
+<ol>
+  <li><strong>先看这里，再决定是否相信。</strong>如果一份隐私说明里全是形容词而没有具体字段和期限，那它没有提供任何可验证的信息。</li>
+  <li><strong>控制诊断报告的内容。</strong>提交工单前可以预览报告全文，删掉不想分享的部分再提交。</li>
+  <li><strong>要求导出或删除。</strong>可以请求导出账号关联的全部数据，或请求删除账号及关联记录。计费必需的订单数据按财务要求保留，其余在 7 个工作日内清除。</li>
+  <li><strong>遇到不一致就问。</strong>如果实际行为与这份说明不符，发邮件到 <a href="mailto:service@baobeiyunjc.com.cn">service@baobeiyunjc.com.cn</a>，标题注明"隐私"。</li>
+</ol>
+
+<div class="tip g"><p>这份说明会随实际实现同步更新，不滞后于产品变更。日志范围的调整属于实质性变更，会通过注册邮箱通知，并在<a href="../../legal/privacy/">隐私政策</a>页更新生效日期。</p></div>
+  <div class="endnote">
+    <p style="margin:0 0 8px"><strong>关于本文：</strong>文中涉及的延迟、流量与配置数据来自实际排查记录，不同地区与运营商的网络环境存在差异，具体表现请以自己设备的实测结果为准。</p>
+    <p style="margin:0">有问题需要进一步确认，可到<a href="../../contact/">联系我们</a>提交工单，附上客户端诊断报告会更快得到结论。</p>
+  </div>
+</div></div></section>
+<div class="adzone" role="complementary" aria-label="展示广告">
+  <span class="ad-tag">广告</span>
+  <a class="adbanner" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <img src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐横幅广告" referrerpolicy="no-referrer" width="1200" height="300" loading="lazy">
+    <span class="ad-copy"><b>Clash 机场推荐 · 宝贝云同源线路</b><i>三网优选 / 原生 IP / 全天中文客服，注册即送体验时长</i><em class="ad-go">前往查看 &rarr;</em></span>
+  </a>
+</div>
+
+<section class="sec tint"><div class="wrap">
+  <div class="sec-ttl"><p class="eyebrow">延伸</p><h2>相关文章</h2></div>
+  <div class="rows c3"><div class="box"><span class="tag">继续阅读</span><h3><a href="../../news/billing-rules/">计费规则说明：流量如何统计</a></h3></div><div class="box"><span class="tag">继续阅读</span><h3><a href="../../news/dns-troubleshoot/">网页能打开但内容错乱：一次 DNS 解析污染复盘</a></h3></div><div class="box"><span class="tag">继续阅读</span><h3><a href="../../news/client-430-release/">客户端 4.3.0 发布说明</a></h3></div></div>
+  <p class="center" style="margin-top:24px"><a class="btn btn-l" href="../../news/">返回资讯中心 &rarr;</a></p>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <p class="ct">宝贝云 · Baobei Cloud</p>
+        <p>宝贝云（baobeiyunjc.com.cn）是一项面向跨境办公、海外联机与流媒体访问的网络加速服务，自建中转线路覆盖亚洲、北美与欧洲主要区域，支持 Windows、macOS、Android、iOS、OpenWrt 路由器与主机端。</p>
+        <p class="small">客服电话：400-916-8270<br>客服邮箱：<a href="mailto:service@baobeiyunjc.com.cn">service@baobeiyunjc.com.cn</a></p>
+      </div>
+      <div><p class="ct">产品</p><ul>
+        <li><a href="../../download/">全平台下载</a></li>
+        <li><a href="../../features/">功能特性</a></li>
+        <li><a href="../../pricing/">资费套餐</a></li>
+        <li><a href="../../speedtest/">线路自检</a></li>
+        <li><a href="../../status/">节点状态</a></li>
+      </ul></div>
+      <div><p class="ct">支持</p><ul>
+        <li><a href="../../guide/">新手教程</a></li>
+        <li><a href="../../support/">帮助中心</a></li>
+        <li><a href="../../support/connect/">连不上排查</a></li>
+        <li><a href="../../support/refund/">退款说明</a></li>
+        <li><a href="../../contact/">联系我们</a></li>
+      </ul></div>
+      <div><p class="ct">关于</p><ul>
+        <li><a href="../../about/">关于宝贝云</a></li>
+        <li><a href="../../reviews/">用户反馈</a></li>
+        <li><a href="../../news/">资讯中心</a></li>
+        <li><a href="../../legal/terms/">服务条款</a></li>
+        <li><a href="../../legal/privacy/">隐私政策</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-btm">
+      <span>&copy; <span id="year">2026</span> 宝贝云 baobeiyunjc.com.cn · 客户端当前版本 v4.3.0</span>
+      <span><a href="../../sitemap.xml">网站地图</a> · <a href="../../llms.txt">站点说明</a> · <a href="../../legal/terms/">服务条款</a> · <a href="../../legal/privacy/">隐私政策</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" type="button" aria-label="回到顶部">&uarr;</button>
+
+<div class="float" role="complementary" aria-label="悬浮广告">
+  <button class="float-x" type="button" aria-label="关闭悬浮广告">&times;</button>
+  <a class="float-a" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="float-tag">广告</span>
+    <b>3 天专线体验免费领</b>
+    <i>注册后自动发放，点击领取 &rarr;</i>
+  </a>
+</div>
+
+<div class="pop-mask" aria-hidden="true"></div>
+<div class="pop" role="dialog" aria-modal="false" aria-labelledby="popup-title" data-delay="900">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../../assets/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer" data-fb="0">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/main.js" defer></script>
+</body>
+</html>

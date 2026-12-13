@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>连不上排查 - 六步定位连接失败与中断的具体原因</title>
+<meta name="description" content="按问题范围、模式对照、线路对照、系统代理与 DNS、本地网络、诊断报告的六步顺序，定位宝贝云客户端连接失败、网页打不开与频繁掉线的原因。">
+<meta name="keywords" content="加速器连不上,连接失败排查,加速器掉线,系统代理重置">
+<meta name="author" content="宝贝云官方站点">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="revisit-after" content="3 days">
+<link rel="canonical" href="https://baobeiyunjc.com.cn/support/connect/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="宝贝云">
+<meta property="og:title" content="连不上排查 - 六步定位连接失败与中断的具体原因">
+<meta property="og:description" content="按问题范围、模式对照、线路对照、系统代理与 DNS、本地网络、诊断报告的六步顺序，定位宝贝云客户端连接失败、网页打不开与频繁掉线的原因。">
+<meta property="og:url" content="https://baobeiyunjc.com.cn/support/connect/">
+<meta property="og:image" content="https://baobeiyunjc.com.cn/assets/logo.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="连不上排查 - 六步定位连接失败与中断的具体原因">
+<meta name="twitter:description" content="按问题范围、模式对照、线路对照、系统代理与 DNS、本地网络、诊断报告的六步顺序，定位宝贝云客户端连接失败、网页打不开与频繁掉线的原因。">
+<meta name="theme-color" content="#141a33">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<link rel="preload" as="style" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "宝贝云", "alternateName": "Baobei Cloud", "url": "https://baobeiyunjc.com.cn/", "logo": "https://baobeiyunjc.com.cn/assets/icon-512.png", "email": "service@baobeiyunjc.com.cn", "telephone": "400-916-8270", "foundingDate": "2020-05-18", "description": "宝贝云是面向跨境办公、海外联机与流媒体访问的网络加速服务提供商。", "contactPoint": {"@type": "ContactPoint", "telephone": "400-916-8270", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}, {"@type": "WebSite", "name": "宝贝云", "url": "https://baobeiyunjc.com.cn/", "inLanguage": "zh-CN"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://baobeiyunjc.com.cn/"}, {"@type": "ListItem", "position": 2, "name": "帮助中心", "item": "https://baobeiyunjc.com.cn/support/"}, {"@type": "ListItem", "position": 3, "name": "连不上排查", "item": "https://baobeiyunjc.com.cn/support/connect/"}]}]}</script>
+</head>
+<body>
+<a id="top"></a>
+<header class="head">
+  <div class="topbar" role="complementary" aria-label="站点公告">
+    <span class="ad-tagline">广告</span>
+    <p>新用户注册即送 <b>3 天专线体验 + 2GB 流量</b>，一个账号覆盖 Windows / macOS / 安卓 / iOS / 路由器全平台。</p>
+    <a class="tb-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+    <button class="tb-close" type="button" aria-label="关闭公告栏">&times;</button>
+  </div>
+
+  <nav class="nav" aria-label="主导航"><div class="wrap head-in">
+    <a class="logo" href="/" aria-label="宝贝云首页"><img src="../../assets/logo.png" alt="宝贝云标识" width="34" height="34" fetchpriority="high"><span class="logo-tx">宝贝云<i>BAOBEI CLOUD</i></span></a>
+    <div class="menu" id="menu">
+      <a href="/">首页</a>
+      <a href="../../download/">下载中心</a>
+      <a href="../../features/">功能特性</a>
+      <a href="../../pricing/">资费套餐</a>
+      <a href="../../speedtest/">线路自检</a>
+      <a href="../../status/">节点状态</a>
+      <a href="../../guide/">使用教程</a>
+      <a href="../../news/">资讯</a>
+      <a href="../../support/">帮助中心</a>
+      <a href="../../about/">关于</a>
+    </div>
+    <a class="menu-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费体验</a>
+    <button class="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div></nav>
+</header>
+<main id="main">
+<section class="phead"><div class="wrap">
+  <p class="kicker">帮助中心 · 专项</p>
+  <h1>连不上与连接中断排查</h1>
+  <p>把变量一次只改一个，比同时切换模式和线路更容易找到原因。</p>
+</div></section>
+<div class="wrap"><nav class="crumb" aria-label="面包屑导航"><a href="/">首页</a><span aria-hidden="true">/</span><a href="../../support/">帮助中心</a><span aria-hidden="true">/</span><span aria-current="page">连不上排查</span></nav></div>
+
+<section class="sec"><div class="wrap-n">
+  <div class="sec-ttl bare"><p class="eyebrow v">排查顺序</p><h2>从最省事的一步开始</h2><p>按下面顺序走，通常在第 3 步之前就能定位到原因。跳步排查容易把自己绕进去。</p></div>
+  <ol class="steps">
+    <li><p class="st">确认问题的范围</p><p>先判断是"全部打不开"还是"某个站点打不开"。全部打不开说明线路没通；只有个别站点打不开，多半是站点侧限制或分流名单问题。这一步决定了后面往哪个方向查。</p></li>
+    <li><p class="st">换模式做一次对照</p><p>规则模式不行就切全局，全局不行就切 TUN。三种模式都试过仍然不通，可以排除代理层的问题，问题在下游。某一种能通，说明是分流配置或模式选择的问题。</p></li>
+    <li><p class="st">换线路做一次对照</p><p>在当前分组里换一条同地区线路。换了能通，说明是单条线路故障，客户端通常会在 2 秒内自动切换，若没有自动切，检查是否手动固定了该节点。</p></li>
+    <li><p class="st">检查系统代理与 DNS</p><p>部分办公软件、安全软件会改写系统代理设置，把代理地址改回本地。DNS 被污染时，网页能打开但内容错乱、图片加载失败，特征是极稳定的复现。</p></li>
+    <li><p class="st">排除本地网络因素</p><p>用手机热点做对照测试。热点能用、宽带不能用，问题在光猫或运营商；两者都不能用，问题在账号或客户端。</p></li>
+    <li><p class="st">导出诊断报告提工单</p><p>走到这一步还在纠结，说明需要看具体数据了。导出报告时尽量保持在故障状态，报告会记录当时的握手结果与丢包统计。</p></li>
+  </ol>
+
+  <h2 style="margin-top:44px">几个典型症状与对应原因</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>症状</th><th>最可能的原因</th><th>处理方向</th></tr></thead>
+      <tbody>
+        <tr><td>客户端一直显示"正在连接"</td><td>本地端口被占用或防火墙拦截</td><td>更换本地监听端口，检查防火墙放行规则</td></tr>
+        <tr><td>连接成功但网页无法打开</td><td>系统代理被改写或 DNS 解析失败</td><td>重置系统代理，改用线路侧 DNS</td></tr>
+        <tr><td>网页能开，图片与视频加载不出来</td><td>分流名单只匹配了主域名</td><td>在分流规则里补充该站点的 CDN 域名</td></tr>
+        <tr><td>每隔几分钟断一次</td><td>系统省电策略清理了后台，或无线漫游</td><td>关闭电池优化，固定 2.4G 或 5G 频段</td></tr>
+        <tr><td>速度只有平时的三分之一</td><td>线路被同一机房的其他用户挤占，或本地带宽上行饱和</td><td>换同地区另一条线路，检查后台同步任务</td></tr>
+        <tr><td>游戏延迟稳定但偶发卡顿</td><td>UDP 未被接管，实际上没走线路</td><td>切换到 TUN 模式后重新进游戏</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip g" style="margin-top:24px"><p><strong>一个很常见的误判：</strong>把"网页加载慢"当成加速器的问题。浏览器同时发起几十个请求，任何一个资源卡住都会让整页看起来慢。打开开发者工具看"等待服务器响应"的具体项，比反复测速靠谱。</p></div>
+
+  <h2 style="margin-top:40px">提交工单时附上这些</h2>
+  <ul>
+    <li>故障发生的时间点与持续时长</li>
+    <li>当时的模式（规则 / 全局 / TUN）与所选线路分组</li>
+    <li>是否能用另一台设备、另一种网络复现</li>
+    <li>客户端诊断报告（客户端内「设置 → 网络诊断 → 导出」）</li>
+  </ul>
+  <p>四项齐全的工单，技术侧通常一轮就能给出结论。缺了诊断报告的工单需要先来回确认两轮，平均处理时间会拉长到半天以上。</p>
+
+  <p style="margin-top:28px"><a class="btn btn-p" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">进入客户端重新连接</a>
+  <a class="btn btn-l" href="../../contact/" style="margin-left:10px">联系人工客服</a></p>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <p class="ct">宝贝云 · Baobei Cloud</p>
+        <p>宝贝云（baobeiyunjc.com.cn）是一项面向跨境办公、海外联机与流媒体访问的网络加速服务，自建中转线路覆盖亚洲、北美与欧洲主要区域，支持 Windows、macOS、Android、iOS、OpenWrt 路由器与主机端。</p>
+        <p class="small">客服电话：400-916-8270<br>客服邮箱：<a href="mailto:service@baobeiyunjc.com.cn">service@baobeiyunjc.com.cn</a></p>
+      </div>
+      <div><p class="ct">产品</p><ul>
+        <li><a href="../../download/">全平台下载</a></li>
+        <li><a href="../../features/">功能特性</a></li>
+        <li><a href="../../pricing/">资费套餐</a></li>
+        <li><a href="../../speedtest/">线路自检</a></li>
+        <li><a href="../../status/">节点状态</a></li>
+      </ul></div>
+      <div><p class="ct">支持</p><ul>
+        <li><a href="../../guide/">新手教程</a></li>
+        <li><a href="../../support/">帮助中心</a></li>
+        <li><a href="../../support/connect/">连不上排查</a></li>
+        <li><a href="../../support/refund/">退款说明</a></li>
+        <li><a href="../../contact/">联系我们</a></li>
+      </ul></div>
+      <div><p class="ct">关于</p><ul>
+        <li><a href="../../about/">关于宝贝云</a></li>
+        <li><a href="../../reviews/">用户反馈</a></li>
+        <li><a href="../../news/">资讯中心</a></li>
+        <li><a href="../../legal/terms/">服务条款</a></li>
+        <li><a href="../../legal/privacy/">隐私政策</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-btm">
+      <span>&copy; <span id="year">2026</span> 宝贝云 baobeiyunjc.com.cn · 客户端当前版本 v4.3.0</span>
+      <span><a href="../../sitemap.xml">网站地图</a> · <a href="../../llms.txt">站点说明</a> · <a href="../../legal/terms/">服务条款</a> · <a href="../../legal/privacy/">隐私政策</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" type="button" aria-label="回到顶部">&uarr;</button>
+
+<div class="float" role="complementary" aria-label="悬浮广告">
+  <button class="float-x" type="button" aria-label="关闭悬浮广告">&times;</button>
+  <a class="float-a" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="float-tag">广告</span>
+    <b>3 天专线体验免费领</b>
+    <i>注册后自动发放，点击领取 &rarr;</i>
+  </a>
+</div>
+
+<div class="pop-mask" aria-hidden="true"></div>
+<div class="pop" role="dialog" aria-modal="false" aria-labelledby="popup-title" data-delay="900">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../../assets/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer" data-fb="0">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/main.js" defer></script>
+</body>
+</html>

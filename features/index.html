@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>功能特性 - 三种接管模式、区域择优选路与热备切换</title>
+<meta name="description" content="宝贝云客户端的功能设计说明：区域择优选路逻辑、规则/全局/TUN 三种流量接管模式的差异、同区域热备切换机制与本地诊断报告，以及线路分组与适用场景对照。">
+<meta name="keywords" content="加速器功能,规则模式,TUN模式,全局模式,区域选路,线路热备">
+<meta name="author" content="宝贝云官方站点">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="revisit-after" content="3 days">
+<link rel="canonical" href="https://baobeiyunjc.com.cn/features/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="宝贝云">
+<meta property="og:title" content="功能特性 - 三种接管模式、区域择优选路与热备切换">
+<meta property="og:description" content="宝贝云客户端的功能设计说明：区域择优选路逻辑、规则/全局/TUN 三种流量接管模式的差异、同区域热备切换机制与本地诊断报告，以及线路分组与适用场景对照。">
+<meta property="og:url" content="https://baobeiyunjc.com.cn/features/">
+<meta property="og:image" content="https://baobeiyunjc.com.cn/assets/logo.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="功能特性 - 三种接管模式、区域择优选路与热备切换">
+<meta name="twitter:description" content="宝贝云客户端的功能设计说明：区域择优选路逻辑、规则/全局/TUN 三种流量接管模式的差异、同区域热备切换机制与本地诊断报告，以及线路分组与适用场景对照。">
+<meta name="theme-color" content="#141a33">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<link rel="preload" as="style" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "宝贝云", "alternateName": "Baobei Cloud", "url": "https://baobeiyunjc.com.cn/", "logo": "https://baobeiyunjc.com.cn/assets/icon-512.png", "email": "service@baobeiyunjc.com.cn", "telephone": "400-916-8270", "foundingDate": "2020-05-18", "description": "宝贝云是面向跨境办公、海外联机与流媒体访问的网络加速服务提供商。", "contactPoint": {"@type": "ContactPoint", "telephone": "400-916-8270", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}, {"@type": "WebSite", "name": "宝贝云", "url": "https://baobeiyunjc.com.cn/", "inLanguage": "zh-CN"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://baobeiyunjc.com.cn/"}, {"@type": "ListItem", "position": 2, "name": "功能特性", "item": "https://baobeiyunjc.com.cn/features/"}]}]}</script>
+</head>
+<body>
+<a id="top"></a>
+<header class="head">
+  <div class="topbar" role="complementary" aria-label="站点公告">
+    <span class="ad-tagline">广告</span>
+    <p>新用户注册即送 <b>3 天专线体验 + 2GB 流量</b>，一个账号覆盖 Windows / macOS / 安卓 / iOS / 路由器全平台。</p>
+    <a class="tb-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+    <button class="tb-close" type="button" aria-label="关闭公告栏">&times;</button>
+  </div>
+
+  <nav class="nav" aria-label="主导航"><div class="wrap head-in">
+    <a class="logo" href="/" aria-label="宝贝云首页"><img src="../assets/logo.png" alt="宝贝云标识" width="34" height="34" fetchpriority="high"><span class="logo-tx">宝贝云<i>BAOBEI CLOUD</i></span></a>
+    <div class="menu" id="menu">
+      <a href="/">首页</a>
+      <a href="../download/">下载中心</a>
+      <a href="../features/" aria-current="page">功能特性</a>
+      <a href="../pricing/">资费套餐</a>
+      <a href="../speedtest/">线路自检</a>
+      <a href="../status/">节点状态</a>
+      <a href="../guide/">使用教程</a>
+      <a href="../news/">资讯</a>
+      <a href="../support/">帮助中心</a>
+      <a href="../about/">关于</a>
+    </div>
+    <a class="menu-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费体验</a>
+    <button class="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div></nav>
+</header>
+<main id="main">
+<section class="phead"><div class="wrap">
+  <p class="kicker">功能特性</p>
+  <h1>功能特性与线路机制</h1>
+  <p>这一页不列功能清单，而是说明这些设计在什么情况下起作用、什么时候不管用。</p>
+</div></section>
+<div class="wrap"><nav class="crumb" aria-label="面包屑导航"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">功能特性</span></nav></div>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-ttl"><p class="eyebrow">核心机制</p><h2>四个直接影响使用体验的设计</h2><p>功能列表很容易写得漂亮，真正拉开差距的是这些设计在出问题时是否还站得住。</p></div>
+  <div class="rows c2">
+    <div class="box"><div class="num">01</div><h3>区域择优，而不是延迟择优</h3><p>客户端维护一份"目标域名 → 推荐区域"的映射。访问日本站点时优先走日本出口，访问美西服务时优先选洛杉矶或圣何塞，避免出现延迟数值好看但实际路径绕远的情况。映射表随线路调整同步更新。</p></div>
+    <div class="box"><div class="num c">02</div><h3>三种接管模式，覆盖 TCP 与 UDP</h3><p>规则模式按域名名单分流，全局模式全部转发，TUN 模式通过虚拟网卡在网络层接管。前两者依赖系统代理设置，只有 TUN 能覆盖 UDP 与不读系统代理的程序。三种模式随时切换，无需重启客户端。</p></div>
+    <div class="box"><div class="num m">03</div><h3>同区域热备与快速切换</h3><p>每个分组配置一条主线路与两条备份线路。探测到主线路连续三次握手超时后，客户端在 2 秒内完成切换，已建立的连接会在 5 秒内重新握手，界面只留一条"已切换"提示。</p></div>
+    <div class="box"><div class="num a">04</div><h3>本地诊断报告</h3><p>报告包含系统网络栈状态、DNS 解析结果、到各分组的路由追踪与 60 秒丢包统计。所有数据在本地生成，只有你主动提交工单时才会上传，且仅包含诊断字段。</p></div>
+  </div>
+
+  <div class="sec-ttl bare" style="margin-top:56px"><p class="eyebrow v">能力对照</p><h2>三种模式的实际差异</h2><p>这张表内容比宣传语更有用，建议在选择模式前看一眼。</p></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>对比项</th><th>规则模式</th><th>全局模式</th><th>TUN 模式</th></tr></thead>
+      <tbody>
+        <tr><td>TCP 流量接管</td><td class="y">按名单</td><td class="y">全部</td><td class="y">按规则</td></tr>
+        <tr><td>UDP 流量接管</td><td class="x">不接管</td><td class="n">部分接管</td><td class="y">全部接管</td></tr>
+        <tr><td>不读系统代理的程序</td><td class="x">无效</td><td class="x">无效</td><td class="y">生效</td></tr>
+        <tr><td>国内站点是否绕行</td><td class="y">否</td><td class="n">是</td><td class="y">否</td></tr>
+        <tr><td>需要管理员权限</td><td class="y">否</td><td class="y">否</td><td class="n">是</td></tr>
+        <tr><td>推荐场景</td><td>日常浏览</td><td>临时排查</td><td>联机与桌面程序</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip"><p><strong>容易踩的坑：</strong>很多人以为把模式调到 TUN 就一定更快，其实 TUN 只解决"流量有没有走线路"的问题，不解决线路本身的质量。如果线路选错地区，TUN 模式只会让错误的路径覆盖更多流量。</p></div>
+</div></section>
+<div class="adzone" role="complementary" aria-label="展示广告">
+  <span class="ad-tag">广告</span>
+  <a class="adbanner" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <img src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐横幅广告" referrerpolicy="no-referrer" width="1200" height="300" fetchpriority="high">
+    <span class="ad-copy"><b>Clash 机场推荐 · 宝贝云同源线路</b><i>三网优选 / 原生 IP / 全天中文客服，注册即送体验时长</i><em class="ad-go">前往查看 &rarr;</em></span>
+  </a>
+</div>
+
+<section class="sec tint"><div class="wrap">
+  <div class="sec-ttl"><p class="eyebrow">线路能力</p><h2>线路分组与用途建议</h2><p>分组名称按地理区域划分，同一分组内部还有中转与直连两种链路类型。</p></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>分组</th><th>覆盖城市</th><th>链路类型</th><th>更适合</th></tr></thead>
+      <tbody>
+        <tr><td>香港 · 中转</td><td>香港</td><td>三网优化中转</td><td>网页、办公协作、视频会议</td></tr>
+        <tr><td>日本 · 直连</td><td>东京、大阪</td><td>直连出口</td><td>日服游戏、日本流媒体</td></tr>
+        <tr><td>新加坡 · 中转</td><td>新加坡</td><td>中转 + 直连</td><td>东南亚服务、跨境电商后台</td></tr>
+        <tr><td>美西 · 专线</td><td>洛杉矶、圣何塞</td><td>专线出口</td><td>美服游戏、海外云服务控制台</td></tr>
+        <tr><td>欧洲 · 中转</td><td>法兰克福、伦敦、阿姆斯特丹</td><td>中转出口</td><td>欧洲站点访问、学术数据库</td></tr>
+        <tr><td>其他地区</td><td>悉尼、迪拜、圣保罗</td><td>直连出口</td><td>区域站点、跨境客服</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>想了解某个时刻各分组的实际表现，可以到<a href="../status/">节点状态</a>页查看近 24 小时的分组在线率，或直接做一次<a href="../speedtest/">线路自检</a>。</p>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="sec-ttl"><p class="eyebrow v">账户</p><h2>账号与设备管理</h2></div>
+  <div class="rows c3">
+    <div class="box"><h3>五台设备并行</h3><p>同一账号默认五台设备同时在线。旧设备不用时可在客户端设备列表里解绑，腾出名额立即生效。</p></div>
+    <div class="box"><h3>时长暂停</h3><p>季付与年付支持暂停计时，回国出差期间不消耗天数，全年累计上限 30 天。</p></div>
+    <div class="box"><h3>流量提醒</h3><p>用量达到套餐的 80% 与 95% 时，客户端会推送提醒。超出后限速但不断线，避免突然断连打断正在进行的工作。</p></div>
+  </div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <p class="ct">宝贝云 · Baobei Cloud</p>
+        <p>宝贝云（baobeiyunjc.com.cn）是一项面向跨境办公、海外联机与流媒体访问的网络加速服务，自建中转线路覆盖亚洲、北美与欧洲主要区域，支持 Windows、macOS、Android、iOS、OpenWrt 路由器与主机端。</p>
+        <p class="small">客服电话：400-916-8270<br>客服邮箱：<a href="mailto:service@baobeiyunjc.com.cn">service@baobeiyunjc.com.cn</a></p>
+      </div>
+      <div><p class="ct">产品</p><ul>
+        <li><a href="../download/">全平台下载</a></li>
+        <li><a href="../features/">功能特性</a></li>
+        <li><a href="../pricing/">资费套餐</a></li>
+        <li><a href="../speedtest/">线路自检</a></li>
+        <li><a href="../status/">节点状态</a></li>
+      </ul></div>
+      <div><p class="ct">支持</p><ul>
+        <li><a href="../guide/">新手教程</a></li>
+        <li><a href="../support/">帮助中心</a></li>
+        <li><a href="../support/connect/">连不上排查</a></li>
+        <li><a href="../support/refund/">退款说明</a></li>
+        <li><a href="../contact/">联系我们</a></li>
+      </ul></div>
+      <div><p class="ct">关于</p><ul>
+        <li><a href="../about/">关于宝贝云</a></li>
+        <li><a href="../reviews/">用户反馈</a></li>
+        <li><a href="../news/">资讯中心</a></li>
+        <li><a href="../legal/terms/">服务条款</a></li>
+        <li><a href="../legal/privacy/">隐私政策</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-btm">
+      <span>&copy; <span id="year">2026</span> 宝贝云 baobeiyunjc.com.cn · 客户端当前版本 v4.3.0</span>
+      <span><a href="../sitemap.xml">网站地图</a> · <a href="../llms.txt">站点说明</a> · <a href="../legal/terms/">服务条款</a> · <a href="../legal/privacy/">隐私政策</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" type="button" aria-label="回到顶部">&uarr;</button>
+
+<div class="float" role="complementary" aria-label="悬浮广告">
+  <button class="float-x" type="button" aria-label="关闭悬浮广告">&times;</button>
+  <a class="float-a" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="float-tag">广告</span>
+    <b>3 天专线体验免费领</b>
+    <i>注册后自动发放，点击领取 &rarr;</i>
+  </a>
+</div>
+
+<div class="pop-mask" aria-hidden="true"></div>
+<div class="pop" role="dialog" aria-modal="false" aria-labelledby="popup-title" data-delay="900">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../assets/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer" data-fb="0">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/main.js" defer></script>
+</body>
+</html>

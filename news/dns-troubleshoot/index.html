@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DNS 解析污染排查复盘 - 网页能开但内容错乱的原因</title>
+<meta name="description" content="完整复盘一次排查过程：用户反馈「网站被墙了一半」，实际是 DNS 解析环节出错。说明如何用对比解析结果定位问题、为什么换线路无效，以及正确处理方式与预防措施。">
+<meta name="keywords" content="DNS污染,DNS解析错误,页面错乱排查,域名解析">
+<meta name="author" content="宝贝云官方站点">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="revisit-after" content="3 days">
+<link rel="canonical" href="https://baobeiyunjc.com.cn/news/dns-troubleshoot/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="宝贝云">
+<meta property="og:title" content="DNS 解析污染排查复盘 - 网页能开但内容错乱的原因">
+<meta property="og:description" content="完整复盘一次排查过程：用户反馈「网站被墙了一半」，实际是 DNS 解析环节出错。说明如何用对比解析结果定位问题、为什么换线路无效，以及正确处理方式与预防措施。">
+<meta property="og:url" content="https://baobeiyunjc.com.cn/news/dns-troubleshoot/">
+<meta property="og:image" content="https://baobeiyunjc.com.cn/assets/cover-dns.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DNS 解析污染排查复盘 - 网页能开但内容错乱的原因">
+<meta name="twitter:description" content="完整复盘一次排查过程：用户反馈「网站被墙了一半」，实际是 DNS 解析环节出错。说明如何用对比解析结果定位问题、为什么换线路无效，以及正确处理方式与预防措施。">
+<meta name="theme-color" content="#141a33">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<link rel="preload" as="style" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<meta property="article:published_time" content="2026-02-24">
+<meta property="article:modified_time" content="2026-02-27">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "宝贝云", "alternateName": "Baobei Cloud", "url": "https://baobeiyunjc.com.cn/", "logo": "https://baobeiyunjc.com.cn/assets/icon-512.png", "email": "service@baobeiyunjc.com.cn", "telephone": "400-916-8270", "foundingDate": "2020-05-18", "description": "宝贝云是面向跨境办公、海外联机与流媒体访问的网络加速服务提供商。", "contactPoint": {"@type": "ContactPoint", "telephone": "400-916-8270", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://baobeiyunjc.com.cn/"}, {"@type": "ListItem", "position": 2, "name": "资讯中心", "item": "https://baobeiyunjc.com.cn/news/"}, {"@type": "ListItem", "position": 3, "name": "排查记录", "item": "https://baobeiyunjc.com.cn/news/"}, {"@type": "ListItem", "position": 4, "name": "网页能打开但内容错乱：一次典型的 DNS 解析污染复盘", "item": "https://baobeiyunjc.com.cn/news/dns-troubleshoot/"}]}, {"@type": "NewsArticle", "headline": "网页能打开但内容错乱：一次典型的 DNS 解析污染复盘", "description": "完整复盘一次排查过程：用户反馈「网站被墙了一半」，实际是 DNS 解析环节出错。说明如何用对比解析结果定位问题、为什么换线路无效，以及正确处理方式与预防措施。", "datePublished": "2026-02-24", "dateModified": "2026-02-27", "image": ["https://baobeiyunjc.com.cn/assets/cover-dns.jpg"], "author": {"@type": "Organization", "name": "宝贝云"}, "publisher": {"@type": "Organization", "name": "宝贝云", "logo": {"@type": "ImageObject", "url": "https://baobeiyunjc.com.cn/assets/icon-512.png"}}, "mainEntityOfPage": "https://baobeiyunjc.com.cn/news/dns-troubleshoot/", "articleSection": "排查记录", "inLanguage": "zh-CN", "wordCount": 2133}]}</script>
+</head>
+<body>
+<a id="top"></a>
+<header class="head">
+  <div class="topbar" role="complementary" aria-label="站点公告">
+    <span class="ad-tagline">广告</span>
+    <p>新用户注册即送 <b>3 天专线体验 + 2GB 流量</b>，一个账号覆盖 Windows / macOS / 安卓 / iOS / 路由器全平台。</p>
+    <a class="tb-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+    <button class="tb-close" type="button" aria-label="关闭公告栏">&times;</button>
+  </div>
+
+  <nav class="nav" aria-label="主导航"><div class="wrap head-in">
+    <a class="logo" href="/" aria-label="宝贝云首页"><img src="../../assets/logo.png" alt="宝贝云标识" width="34" height="34" fetchpriority="high"><span class="logo-tx">宝贝云<i>BAOBEI CLOUD</i></span></a>
+    <div class="menu" id="menu">
+      <a href="/">首页</a>
+      <a href="../../download/">下载中心</a>
+      <a href="../../features/">功能特性</a>
+      <a href="../../pricing/">资费套餐</a>
+      <a href="../../speedtest/">线路自检</a>
+      <a href="../../status/">节点状态</a>
+      <a href="../../guide/">使用教程</a>
+      <a href="../../news/" aria-current="page">资讯</a>
+      <a href="../../support/">帮助中心</a>
+      <a href="../../about/">关于</a>
+    </div>
+    <a class="menu-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费体验</a>
+    <button class="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div></nav>
+</header>
+<main id="main">
+<section class="phead"><div class="wrap">
+  <p class="kicker">排查记录</p>
+  <h1>网页能打开但内容错乱：一次典型的 DNS 解析污染复盘</h1>
+  <p>完整复盘一次排查过程：用户反馈「网站被墙了一半」，实际是 DNS 解析环节出错。说明如何用对比解析结果定位问题、为什么换线路无效，以及正确处理方式与预防措施。</p>
+</div></section>
+<div class="wrap"><nav class="crumb" aria-label="面包屑导航"><a href="/">首页</a><span aria-hidden="true">/</span><a href="../../news/">资讯中心</a><span aria-hidden="true">/</span><span aria-current="page">网页能打开但内容错乱：一次典型的 DNS 解析污染复盘</span></nav></div>
+<section class="sec"><div class="wrap article-wrap"><div class="art">
+  <figure class="cover"><img src="../../assets/cover-dns.jpg" width="1200" height="480" alt="网页能打开但内容错乱：一次典型的 DNS 解析污染复盘" fetchpriority="high"></figure>
+  <p class="meta"><span>发布于 2026-02-24</span><span>更新于 2026-02-27</span><span>排查记录</span></p>
+  <div class="toc"><p>本文内容</p><ol><li>工单原文与初步判断</li><li>第一步：对比两套解析结果</li><li>为什么换线路没用</li><li>真正的故障点</li><li>怎么修</li><li>如何避免再犯</li></ol></div>
+  <p>这篇复盘的是一个看起来很"玄"的问题：网页能打开，但排版错乱、图片加载不出来、按钮点了没反应。用户的第一反应通常是"被墙了"或者"加速器不行"，实际原因往往简单得多。</p>
+
+<h2>工单原文与初步判断</h2>
+<p>用户描述：访问某海外设计工具站，主页能正常显示标题和文字，但所有图片都是裂图，点击任何功能都提示"网络错误"。同一台电脑换成手机热点后恢复正常。用户已经换过三个不同地区的线路，现象完全一样。</p>
+<p>"换线路无效"这一条信息很关键。如果是线路质量问题，换地区通常会带来变化；三个地区表现完全一致，说明问题不在路径上，而在路径之前——也就是域名解析。</p>
+
+<h2>第一步：对比两套解析结果</h2>
+<p>我们在用户机器上做了两组解析：一组用本地运营商 DNS，一组用线路侧的 DNS。</p>
+<div class="tbl">
+<table>
+<thead><tr><th>域名类型</th><th>本地运营商 DNS</th><th>线路侧 DNS</th></tr></thead>
+<tbody>
+<tr><td>主站 example-tool.com</td><td>203.0.113.17（正确）</td><td>203.0.113.17</td></tr>
+<tr><td>静态资源 cdn.example-tool.com</td><td class="n">127.0.0.1（错误）</td><td>203.0.113.88（正确）</td></tr>
+<tr><td>接口 api.example-tool.com</td><td class="n">10.0.0.1（错误）</td><td>203.0.113.42（正确）</td></tr>
+</tbody>
+</table>
+</div>
+<p>现象很清楚：主站域名解析正常，所以页面框架能加载；静态资源与接口域名解析到了垃圾地址，所以图片裂开、功能报错。这就是用户描述的"被墙了一半"。</p>
+
+<h2>为什么换线路没用</h2>
+<p>因为解析发生在"决定走不走线路"之前。规则模式下，客户端需要先拿到目标域名才能判断是否命中名单；而 DNS 查询本身走的是系统设置里的 DNS 服务器，没有经过线路。</p>
+<p>换句话说：解析在你的本地网络里就完成了，解析出错误地址后，客户端拿着这个错误地址去连接，线路再稳定也只能连到一个不存在的地方。</p>
+
+<h2>真正的故障点</h2>
+<p>追下来是本地运营商对部分 CDN 域名的解析返回了异常结果。这类情况有几个典型触发条件：</p>
+<ul>
+  <li>域名使用了省级运营商的缓存 DNS，缓存里存在过期或被投毒的记录；</li>
+  <li>域名刚更换过 CDN 供应商，旧记录的 TTL 较长；</li>
+  <li>本地 DNS 服务器启用了"就近返回"，但地理库数据陈旧。</li>
+</ul>
+<p>这次同时命中了前两条。用户前一周换过路由器，新路由器默认使用运营商下发的 DNS，而旧路由器的 DNS 是我们建议的公共解析服务，所以问题恰好在换路由器之后出现。</p>
+
+<h2>怎么修</h2>
+<p>三步，按顺序做：</p>
+<ol>
+  <li><strong>把 DNS 设为可信解析。</strong>在客户端「设置 → DNS」里启用"线路侧解析"，让命中名单的域名交给线路侧的 DNS 处理，未命中的仍走本地。这样既不拖慢国内站点，也不给海外域名留下被污染的机会。</li>
+  <li><strong>清空本地解析缓存。</strong>Windows 执行 <code>ipconfig /flushdns</code>，macOS 执行 <code>sudo dscacheutil -flushcache</code>，路由器需要重启 DNS 服务。不清缓存的话，旧的错误记录会继续生效直到 TTL 过期。</li>
+  <li><strong>确认生效。</strong>用系统命令查询该域名，看返回的地址是否与线路侧一致。两者一致，说明修复完成。</li>
+</ol>
+
+<div class="tip g"><p><strong>修复后的验证结果：</strong>静态资源域名解析回 203.0.113.88，图片正常加载，功能提示消失。整个排查从提工单到解决用了 40 分钟，其中大部分时间花在确认"换线路无效"这个线索上。</p></div>
+
+<h2>如何避免再犯</h2>
+<p>DNS 类问题的特征是"很稳定地错"：每次打开都是同样的错误，重启路由器也没用，但换成手机热点就好了。遇到这种规律，先怀疑解析，别急着换线路。</p>
+<p>另外两条经验：换路由器之后检查一次 DNS 设置，这是很容易被忽略的环节；如果家里有智能设备需要访问海外服务，直接在路由器层启用线路侧解析，比逐台设备配置可靠得多。路由器侧的注意事项在<a href="../../news/router-openwrt/">配置笔记</a>里有详细说明。</p>
+  <div class="endnote">
+    <p style="margin:0 0 8px"><strong>关于本文：</strong>文中涉及的延迟、流量与配置数据来自实际排查记录，不同地区与运营商的网络环境存在差异，具体表现请以自己设备的实测结果为准。</p>
+    <p style="margin:0">有问题需要进一步确认，可到<a href="../../contact/">联系我们</a>提交工单，附上客户端诊断报告会更快得到结论。</p>
+  </div>
+</div></div></section>
+<div class="adzone" role="complementary" aria-label="展示广告">
+  <span class="ad-tag">广告</span>
+  <a class="adbanner" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <img src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐横幅广告" referrerpolicy="no-referrer" width="1200" height="300" loading="lazy">
+    <span class="ad-copy"><b>Clash 机场推荐 · 宝贝云同源线路</b><i>三网优选 / 原生 IP / 全天中文客服，注册即送体验时长</i><em class="ad-go">前往查看 &rarr;</em></span>
+  </a>
+</div>
+
+<section class="sec tint"><div class="wrap">
+  <div class="sec-ttl"><p class="eyebrow">延伸</p><h2>相关文章</h2></div>
+  <div class="rows c3"><div class="box"><span class="tag">继续阅读</span><h3><a href="../../news/router-openwrt/">路由器装加速插件的六个坑</a></h3></div><div class="box"><span class="tag">继续阅读</span><h3><a href="../../news/mode-choice/">规则、全局、TUN 三种模式到底怎么选</a></h3></div><div class="box"><span class="tag">继续阅读</span><h3><a href="../../news/client-430-release/">客户端 4.3.0 发布说明</a></h3></div></div>
+  <p class="center" style="margin-top:24px"><a class="btn btn-l" href="../../news/">返回资讯中心 &rarr;</a></p>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <p class="ct">宝贝云 · Baobei Cloud</p>
+        <p>宝贝云（baobeiyunjc.com.cn）是一项面向跨境办公、海外联机与流媒体访问的网络加速服务，自建中转线路覆盖亚洲、北美与欧洲主要区域，支持 Windows、macOS、Android、iOS、OpenWrt 路由器与主机端。</p>
+        <p class="small">客服电话：400-916-8270<br>客服邮箱：<a href="mailto:service@baobeiyunjc.com.cn">service@baobeiyunjc.com.cn</a></p>
+      </div>
+      <div><p class="ct">产品</p><ul>
+        <li><a href="../../download/">全平台下载</a></li>
+        <li><a href="../../features/">功能特性</a></li>
+        <li><a href="../../pricing/">资费套餐</a></li>
+        <li><a href="../../speedtest/">线路自检</a></li>
+        <li><a href="../../status/">节点状态</a></li>
+      </ul></div>
+      <div><p class="ct">支持</p><ul>
+        <li><a href="../../guide/">新手教程</a></li>
+        <li><a href="../../support/">帮助中心</a></li>
+        <li><a href="../../support/connect/">连不上排查</a></li>
+        <li><a href="../../support/refund/">退款说明</a></li>
+        <li><a href="../../contact/">联系我们</a></li>
+      </ul></div>
+      <div><p class="ct">关于</p><ul>
+        <li><a href="../../about/">关于宝贝云</a></li>
+        <li><a href="../../reviews/">用户反馈</a></li>
+        <li><a href="../../news/">资讯中心</a></li>
+        <li><a href="../../legal/terms/">服务条款</a></li>
+        <li><a href="../../legal/privacy/">隐私政策</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-btm">
+      <span>&copy; <span id="year">2026</span> 宝贝云 baobeiyunjc.com.cn · 客户端当前版本 v4.3.0</span>
+      <span><a href="../../sitemap.xml">网站地图</a> · <a href="../../llms.txt">站点说明</a> · <a href="../../legal/terms/">服务条款</a> · <a href="../../legal/privacy/">隐私政策</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" type="button" aria-label="回到顶部">&uarr;</button>
+
+<div class="float" role="complementary" aria-label="悬浮广告">
+  <button class="float-x" type="button" aria-label="关闭悬浮广告">&times;</button>
+  <a class="float-a" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="float-tag">广告</span>
+    <b>3 天专线体验免费领</b>
+    <i>注册后自动发放，点击领取 &rarr;</i>
+  </a>
+</div>
+
+<div class="pop-mask" aria-hidden="true"></div>
+<div class="pop" role="dialog" aria-modal="false" aria-labelledby="popup-title" data-delay="900">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../../assets/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer" data-fb="0">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/main.js" defer></script>
+</body>
+</html>

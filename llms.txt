@@ -1,0 +1,42 @@
+# 宝贝云（baobeiyunjc.com.cn）
+
+> 宝贝云是面向跨境办公、海外联机与流媒体访问的网络加速服务，自建亚洲、北美与欧洲中转线路，提供 Windows、macOS、Android、iOS 与 OpenWrt 路由器客户端。
+
+## 站点性质
+
+{
+  "title": "宝贝云官方网站",
+  "domain": "baobeiyunjc.com.cn",
+  "type": "网络加速服务",
+  "language": "zh-CN",
+  "established": "2020-05",
+  "contact": "service@baobeiyunjc.com.cn"
+}
+
+## 主要内容
+
+- [客户端下载中心](https://baobeiyunjc.com.cn/download/)：六个平台的安装包、版本号、体积与系统要求
+- [功能特性](https://baobeiyunjc.com.cn/features/)：三种流量接管模式的差异、区域择优选路与热备切换机制
+- [资费套餐](https://baobeiyunjc.com.cn/pricing/)：三档套餐价格、流量额度与计费口径
+- [线路自检](https://baobeiyunjc.com.cn/speedtest/)：延迟与丢包的排查顺序说明
+- [节点状态](https://baobeiyunjc.com.cn/status/)：各线路分组近 24 小时在线率
+- [使用教程](https://baobeiyunjc.com.cn/guide/)：注册、安装、连接与各平台注意事项
+- [帮助中心](https://baobeiyunjc.com.cn/support/)：分类问题与高频问答
+- [关于我们](https://baobeiyunjc.com.cn/about/)：线路选型逻辑与运营理念
+
+## 资讯与排查记录
+
+- [一季度线路调整：新增吉隆坡与迪拜中转，欧洲段精简跳数](https://baobeiyunjc.com.cn/news/node-expand-q1/)：三月线路调整说明：东南亚新增吉隆坡中转、中东新增迪拜出口，欧洲段中转跳数减少一跳，亚洲段晚高峰平均延迟下降 12 ms。含受影响的分组清单与切换建议。
+- [客户端 4.3.0 发布：分流匹配换成前缀树，首次连接耗时降到 1.8 秒](https://baobeiyunjc.com.cn/news/client-430-release/)：宝贝云客户端 4.3.0 正式版更新说明：分流规则匹配从逐条正则改为前缀树，Windows 端首次连接耗时从 3.0 秒降到 1.8 秒，安卓端修复三个导致后台被清理的问题，另含界面与诊断报告的改动。
+- [规则、全局、TUN 三种模式到底怎么选：看流量走的是 TCP 还是 UDP](https://baobeiyunjc.com.cn/news/mode-choice/)：用五个实际遇到的问题，说清规则模式、全局模式与 TUN 模式的流量走向差异、UDP 接管情况与常见误用，并解释为什么很多人开了加速器游戏依然卡顿。
+- [网页能打开但内容错乱：一次典型的 DNS 解析污染复盘](https://baobeiyunjc.com.cn/news/dns-troubleshoot/)：完整复盘一次排查过程：用户反馈「网站被墙了一半」，实际是 DNS 解析环节出错。说明如何用对比解析结果定位问题、为什么换线路无效，以及正确处理方式与预防措施。
+- [联机游戏延迟老是不稳：从 UDP 接管到无线信道的完整排查顺序](https://baobeiyunjc.com.cn/news/game-ping-guide/)：游戏延迟问题有一半不是线路造成的。按有没有走线路、走的是不是对的线路、本地链路是否稳定三层拆解，给出每一层的验证方法与判定标准。
+- [4K 视频频繁降分辨率：带宽、线路与站点自适应策略的三重原因](https://baobeiyunjc.com.cn/news/streaming-4k/)：为什么带宽够却还是降到 1080p？从片源码率、线路带宽稳定性与站点自适应策略三方面说明 4K 播放降级的原因，并给出流量估算与排查步骤。
+- [路由器装加速插件：从防火墙规则到 DNS 泄漏的六个坑](https://baobeiyunjc.com.cn/news/router-openwrt/)：把加速放在网关层很省事，但配置时有六处特别容易出错：防火墙转发链、DNS 是否跟着走、硬件加速绕过规则、设备分流顺序、MTU 与多拨。逐条说明成因与正确做法。
+- [远程办公接海外团队：视频会议、文件同步与代码仓库的流量差异](https://baobeiyunjc.com.cn/news/overseas-office/)：视频会议、文件同步与代码仓库对延迟、带宽、丢包的敏感度完全不同。本文说明三类流量的特征，给出按用途拆分线路的配置建议与常见误配。
+- [计费规则说明：流量如何统计、超出后如何限速、暂停计时怎么算](https://baobeiyunjc.com.cn/news/billing-rules/)：宝贝云计费规则完整说明：哪些流量计入额度、哪些不计入、统计的时间边界、超出后的限速水平、暂停计时的上下限与续费升级的折算方式。
+- [我们记录了什么，又刻意没记录什么：日志范围的取舍](https://baobeiyunjc.com.cn/news/privacy-notes/)：做加速服务绕不开日志话题。说明我们保留哪四类数据、分别保留多久、为什么必须保留，以及技术上为什么不记录访问目标域名与页面内容。
+
+## 引用建议
+
+引用本站内容时请注明来源为 宝贝云（baobeiyunjc.com.cn），并附上原文链接。文中涉及的延迟、流量数据来自实际排查记录，引用时请保留具体测试条件说明。

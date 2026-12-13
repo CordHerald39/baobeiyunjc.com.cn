@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>关于我们 - 线路选型逻辑的由来与运营理念</title>
+<meta name="description" content="宝贝云（baobeiyunjc.com.cn）从 2020 年开始自建按目标区域划分的中转线路，本文说明选路逻辑的由来、为什么坚持做 TUN 模式、热备切换的设计考量，以及我们不做什么。">
+<meta name="keywords" content="宝贝云介绍,加速器运营团队,机场是什么">
+<meta name="author" content="宝贝云官方站点">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="revisit-after" content="3 days">
+<link rel="canonical" href="https://baobeiyunjc.com.cn/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="宝贝云">
+<meta property="og:title" content="关于我们 - 线路选型逻辑的由来与运营理念">
+<meta property="og:description" content="宝贝云（baobeiyunjc.com.cn）从 2020 年开始自建按目标区域划分的中转线路，本文说明选路逻辑的由来、为什么坚持做 TUN 模式、热备切换的设计考量，以及我们不做什么。">
+<meta property="og:url" content="https://baobeiyunjc.com.cn/about/">
+<meta property="og:image" content="https://baobeiyunjc.com.cn/assets/logo.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="关于我们 - 线路选型逻辑的由来与运营理念">
+<meta name="twitter:description" content="宝贝云（baobeiyunjc.com.cn）从 2020 年开始自建按目标区域划分的中转线路，本文说明选路逻辑的由来、为什么坚持做 TUN 模式、热备切换的设计考量，以及我们不做什么。">
+<meta name="theme-color" content="#141a33">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<link rel="preload" as="style" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "宝贝云", "alternateName": "Baobei Cloud", "url": "https://baobeiyunjc.com.cn/", "logo": "https://baobeiyunjc.com.cn/assets/icon-512.png", "email": "service@baobeiyunjc.com.cn", "telephone": "400-916-8270", "foundingDate": "2020-05-18", "description": "宝贝云是面向跨境办公、海外联机与流媒体访问的网络加速服务提供商。", "contactPoint": {"@type": "ContactPoint", "telephone": "400-916-8270", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}, {"@type": "WebSite", "name": "宝贝云", "url": "https://baobeiyunjc.com.cn/", "inLanguage": "zh-CN"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://baobeiyunjc.com.cn/"}, {"@type": "ListItem", "position": 2, "name": "关于我们", "item": "https://baobeiyunjc.com.cn/about/"}]}]}</script>
+</head>
+<body>
+<a id="top"></a>
+<header class="head">
+  <div class="topbar" role="complementary" aria-label="站点公告">
+    <span class="ad-tagline">广告</span>
+    <p>新用户注册即送 <b>3 天专线体验 + 2GB 流量</b>，一个账号覆盖 Windows / macOS / 安卓 / iOS / 路由器全平台。</p>
+    <a class="tb-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+    <button class="tb-close" type="button" aria-label="关闭公告栏">&times;</button>
+  </div>
+
+  <nav class="nav" aria-label="主导航"><div class="wrap head-in">
+    <a class="logo" href="/" aria-label="宝贝云首页"><img src="../assets/logo.png" alt="宝贝云标识" width="34" height="34" fetchpriority="high"><span class="logo-tx">宝贝云<i>BAOBEI CLOUD</i></span></a>
+    <div class="menu" id="menu">
+      <a href="/">首页</a>
+      <a href="../download/">下载中心</a>
+      <a href="../features/">功能特性</a>
+      <a href="../pricing/">资费套餐</a>
+      <a href="../speedtest/">线路自检</a>
+      <a href="../status/">节点状态</a>
+      <a href="../guide/">使用教程</a>
+      <a href="../news/">资讯</a>
+      <a href="../support/">帮助中心</a>
+      <a href="../about/" aria-current="page">关于</a>
+    </div>
+    <a class="menu-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费体验</a>
+    <button class="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div></nav>
+</header>
+<main id="main">
+<section class="phead"><div class="wrap">
+  <p class="kicker">关于</p>
+  <h1>关于宝贝云</h1>
+  <p>一个关于线路选型的故事，以及我们对这个行业的一些看法。</p>
+</div></section>
+<div class="wrap"><nav class="crumb" aria-label="面包屑导航"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">关于我们</span></nav></div>
+
+<section class="sec"><div class="wrap-n">
+  <p>宝贝云从 2020 年开始做中转线路，最初只是为了解决一个小问题：团队里有人的海外协作平台总是掉线，换了几个现成的服务，掉线依旧。后来发现根源在于线路是"就近分配"的——客户端挑延迟最低的节点，但那个节点所在机房到目标站点的回程路径很差。</p>
+  <p>于是我们自己搭了几条按目标区域划分的线路，掉线问题消失。这就是现在的选路逻辑的由来，也是这个项目没有停留在"便宜机场"层面的原因。</p>
+
+  <h2>我们认定有效的三件事</h2>
+  <h3>第一，线路要和目标区域对齐</h3>
+  <p>延迟是一个很容易被误读的指标。从深圳到香港看起来只要 30 毫秒，但如果你的目标是美西的云服务控制台，这条线路的回程要绕经半个太平洋。把"目标在哪"作为第一判断条件，比把"哪里近"作为第一判断条件，结果完全不同。</p>
+
+  <h3>第二，接管要彻底</h3>
+  <p>系统代理只处理 TCP，这是很多用户"明明开了加速器但游戏还是卡"的真正原因。只有把接管下沉到网络层，覆盖 UDP，才谈得上"全流量加速"。这也是我们坚持做 TUN 模式的原因，尽管它需要额外的权限与驱动支持。</p>
+
+  <h3>第三，故障要自己扛住</h3>
+  <p>再好的线路也会断。用户不该为一条线路的抖动中断正在进行的会议。同区域热备、2 秒内切换、界面只留一句提示，这些细节做起来不复杂，但很少有人愿意做。</p>
+
+  <h2>运营数据</h2>
+  <div class="rows c3" style="margin:22px 0">
+    <div class="box"><h3>920+</h3><p>在用中转线路</p></div>
+    <div class="box"><h3>28 个</h3><p>覆盖国家与地区</p></div>
+    <div class="box"><h3>99.95%</h3><p>近 30 天在线率</p></div>
+  </div>
+
+  <h2>关于"机场"这个词</h2>
+  <p>行业里习惯把这类服务叫机场，这个名字来自早期用飞机图标表示线路的客户端界面。我们不回避这个词，因为它准确描述了服务形态：你租用一条到达某个区域的通道，按流量与时长付费。但它也带来一些误解——机场不是"越多节点越好"，也不是"越便宜越划算"。一条稳定的中转，价值远高于二十条时断时续的直连。</p>
+
+  <h2>我们不做什么</h2>
+  <ul>
+    <li>不做不限量套餐。带宽是真实成本，不限量的说法最终会以限速或降级的形式还给你。</li>
+    <li>不做夸大宣传。线路没有"永久免费"，也没有"绝对不封"。</li>
+    <li>不记录访问内容。日志范围在<a href="../legal/privacy/">隐私政策</a>里写得很具体，具体到什么字段、保留多久。</li>
+  </ul>
+
+  <h2>关于这个站点</h2>
+  <p>这个站点本身也在做一件事：把排查过程写下来。资讯栏目里的每一篇都是真实遇到过的故障复盘，不是营销文案。如果你在这里找不到答案，欢迎开工单，我们会把新的排查路径补进文章里。</p>
+
+  <p style="margin-top:30px"><a class="btn btn-p" href="../news/">看看我们写过什么 &rarr;</a></p>
+</div></section>
+<div class="adzone" role="complementary" aria-label="展示广告">
+  <span class="ad-tag">广告</span>
+  <a class="adbanner" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <img src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐横幅广告" referrerpolicy="no-referrer" width="1200" height="300" fetchpriority="high">
+    <span class="ad-copy"><b>Clash 机场推荐 · 宝贝云同源线路</b><i>三网优选 / 原生 IP / 全天中文客服，注册即送体验时长</i><em class="ad-go">前往查看 &rarr;</em></span>
+  </a>
+</div>
+
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <p class="ct">宝贝云 · Baobei Cloud</p>
+        <p>宝贝云（baobeiyunjc.com.cn）是一项面向跨境办公、海外联机与流媒体访问的网络加速服务，自建中转线路覆盖亚洲、北美与欧洲主要区域，支持 Windows、macOS、Android、iOS、OpenWrt 路由器与主机端。</p>
+        <p class="small">客服电话：400-916-8270<br>客服邮箱：<a href="mailto:service@baobeiyunjc.com.cn">service@baobeiyunjc.com.cn</a></p>
+      </div>
+      <div><p class="ct">产品</p><ul>
+        <li><a href="../download/">全平台下载</a></li>
+        <li><a href="../features/">功能特性</a></li>
+        <li><a href="../pricing/">资费套餐</a></li>
+        <li><a href="../speedtest/">线路自检</a></li>
+        <li><a href="../status/">节点状态</a></li>
+      </ul></div>
+      <div><p class="ct">支持</p><ul>
+        <li><a href="../guide/">新手教程</a></li>
+        <li><a href="../support/">帮助中心</a></li>
+        <li><a href="../support/connect/">连不上排查</a></li>
+        <li><a href="../support/refund/">退款说明</a></li>
+        <li><a href="../contact/">联系我们</a></li>
+      </ul></div>
+      <div><p class="ct">关于</p><ul>
+        <li><a href="../about/">关于宝贝云</a></li>
+        <li><a href="../reviews/">用户反馈</a></li>
+        <li><a href="../news/">资讯中心</a></li>
+        <li><a href="../legal/terms/">服务条款</a></li>
+        <li><a href="../legal/privacy/">隐私政策</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-btm">
+      <span>&copy; <span id="year">2026</span> 宝贝云 baobeiyunjc.com.cn · 客户端当前版本 v4.3.0</span>
+      <span><a href="../sitemap.xml">网站地图</a> · <a href="../llms.txt">站点说明</a> · <a href="../legal/terms/">服务条款</a> · <a href="../legal/privacy/">隐私政策</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" type="button" aria-label="回到顶部">&uarr;</button>
+
+<div class="float" role="complementary" aria-label="悬浮广告">
+  <button class="float-x" type="button" aria-label="关闭悬浮广告">&times;</button>
+  <a class="float-a" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="float-tag">广告</span>
+    <b>3 天专线体验免费领</b>
+    <i>注册后自动发放，点击领取 &rarr;</i>
+  </a>
+</div>
+
+<div class="pop-mask" aria-hidden="true"></div>
+<div class="pop" role="dialog" aria-modal="false" aria-labelledby="popup-title" data-delay="900">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../assets/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer" data-fb="0">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/main.js" defer></script>
+</body>
+</html>

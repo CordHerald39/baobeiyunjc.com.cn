@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>资讯中心 - 线路公告、版本更新与网络排查记录</title>
+<meta name="description" content="宝贝云资讯中心：线路调整公告、客户端版本更新说明与真实网络故障的排查复盘，共十篇原创长文，按发布时间倒序排列，涵盖 DNS 解析、联机延迟、4K 播放与路由器配置等具体问题。">
+<meta name="keywords" content="机场线路公告,加速器版本更新,网络排查,IPv6,DNS污染">
+<meta name="author" content="宝贝云官方站点">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="revisit-after" content="3 days">
+<link rel="canonical" href="https://baobeiyunjc.com.cn/news/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="宝贝云">
+<meta property="og:title" content="资讯中心 - 线路公告、版本更新与网络排查记录">
+<meta property="og:description" content="宝贝云资讯中心：线路调整公告、客户端版本更新说明与真实网络故障的排查复盘，共十篇原创长文，按发布时间倒序排列，涵盖 DNS 解析、联机延迟、4K 播放与路由器配置等具体问题。">
+<meta property="og:url" content="https://baobeiyunjc.com.cn/news/">
+<meta property="og:image" content="https://baobeiyunjc.com.cn/assets/logo.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="资讯中心 - 线路公告、版本更新与网络排查记录">
+<meta name="twitter:description" content="宝贝云资讯中心：线路调整公告、客户端版本更新说明与真实网络故障的排查复盘，共十篇原创长文，按发布时间倒序排列，涵盖 DNS 解析、联机延迟、4K 播放与路由器配置等具体问题。">
+<meta name="theme-color" content="#141a33">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<link rel="preload" as="style" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "宝贝云", "alternateName": "Baobei Cloud", "url": "https://baobeiyunjc.com.cn/", "logo": "https://baobeiyunjc.com.cn/assets/icon-512.png", "email": "service@baobeiyunjc.com.cn", "telephone": "400-916-8270", "foundingDate": "2020-05-18", "description": "宝贝云是面向跨境办公、海外联机与流媒体访问的网络加速服务提供商。", "contactPoint": {"@type": "ContactPoint", "telephone": "400-916-8270", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}, {"@type": "WebSite", "name": "宝贝云", "url": "https://baobeiyunjc.com.cn/", "inLanguage": "zh-CN"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://baobeiyunjc.com.cn/"}, {"@type": "ListItem", "position": 2, "name": "资讯中心", "item": "https://baobeiyunjc.com.cn/news/"}]}, {"@type": "CollectionPage", "name": "资讯中心", "inLanguage": "zh-CN", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "一季度线路调整：新增吉隆坡与迪拜中转，欧洲段精简跳数", "url": "https://baobeiyunjc.com.cn/news/node-expand-q1/"}, {"@type": "ListItem", "position": 2, "name": "客户端 4.3.0 发布：分流匹配换成前缀树，首次连接耗时降到 1.8 秒", "url": "https://baobeiyunjc.com.cn/news/client-430-release/"}, {"@type": "ListItem", "position": 3, "name": "规则、全局、TUN 三种模式到底怎么选：看流量走的是 TCP 还是 UDP", "url": "https://baobeiyunjc.com.cn/news/mode-choice/"}, {"@type": "ListItem", "position": 4, "name": "网页能打开但内容错乱：一次典型的 DNS 解析污染复盘", "url": "https://baobeiyunjc.com.cn/news/dns-troubleshoot/"}, {"@type": "ListItem", "position": 5, "name": "联机游戏延迟老是不稳：从 UDP 接管到无线信道的完整排查顺序", "url": "https://baobeiyunjc.com.cn/news/game-ping-guide/"}, {"@type": "ListItem", "position": 6, "name": "4K 视频频繁降分辨率：带宽、线路与站点自适应策略的三重原因", "url": "https://baobeiyunjc.com.cn/news/streaming-4k/"}, {"@type": "ListItem", "position": 7, "name": "路由器装加速插件：从防火墙规则到 DNS 泄漏的六个坑", "url": "https://baobeiyunjc.com.cn/news/router-openwrt/"}, {"@type": "ListItem", "position": 8, "name": "远程办公接海外团队：视频会议、文件同步与代码仓库的流量差异", "url": "https://baobeiyunjc.com.cn/news/overseas-office/"}, {"@type": "ListItem", "position": 9, "name": "计费规则说明：流量如何统计、超出后如何限速、暂停计时怎么算", "url": "https://baobeiyunjc.com.cn/news/billing-rules/"}, {"@type": "ListItem", "position": 10, "name": "我们记录了什么，又刻意没记录什么：日志范围的取舍", "url": "https://baobeiyunjc.com.cn/news/privacy-notes/"}]}}]}</script>
+</head>
+<body>
+<a id="top"></a>
+<header class="head">
+  <div class="topbar" role="complementary" aria-label="站点公告">
+    <span class="ad-tagline">广告</span>
+    <p>新用户注册即送 <b>3 天专线体验 + 2GB 流量</b>，一个账号覆盖 Windows / macOS / 安卓 / iOS / 路由器全平台。</p>
+    <a class="tb-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+    <button class="tb-close" type="button" aria-label="关闭公告栏">&times;</button>
+  </div>
+
+  <nav class="nav" aria-label="主导航"><div class="wrap head-in">
+    <a class="logo" href="/" aria-label="宝贝云首页"><img src="../assets/logo.png" alt="宝贝云标识" width="34" height="34" fetchpriority="high"><span class="logo-tx">宝贝云<i>BAOBEI CLOUD</i></span></a>
+    <div class="menu" id="menu">
+      <a href="/">首页</a>
+      <a href="../download/">下载中心</a>
+      <a href="../features/">功能特性</a>
+      <a href="../pricing/">资费套餐</a>
+      <a href="../speedtest/">线路自检</a>
+      <a href="../status/">节点状态</a>
+      <a href="../guide/">使用教程</a>
+      <a href="../news/" aria-current="page">资讯</a>
+      <a href="../support/">帮助中心</a>
+      <a href="../about/">关于</a>
+    </div>
+    <a class="menu-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费体验</a>
+    <button class="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div></nav>
+</header>
+<main id="main">
+<section class="phead"><div class="wrap">
+  <p class="kicker">资讯中心</p>
+  <h1>资讯与排查笔记</h1>
+  <p>线路怎么变的、版本改了什么、问题是怎么查出来的，都记在这里。</p>
+</div></section>
+<div class="wrap"><nav class="crumb" aria-label="面包屑导航"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">资讯中心</span></nav></div>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-ttl bare"><p class="eyebrow v">全部文章</p><h2>线路公告、版本更新与排查记录</h2><p>共 10 篇。线路调整和踩过的坑都会先写在这里，按时间倒序排列。</p></div>
+  <div class="plist">
+<article class="pitem">
+      <a class="pimg" href="../news/node-expand-q1/"><img src="../assets/cover-node-expand.jpg" width="1200" height="480" alt="一季度线路调整：新增吉隆坡与迪拜中转，欧洲段精简跳数" fetchpriority="high"></a>
+      <div class="pbody">
+        <span class="tag m">线路公告</span>
+        <h3><a href="../news/node-expand-q1/">一季度线路调整：新增吉隆坡与迪拜中转，欧洲段精简跳数</a></h3>
+        <p>三月这一轮调整集中在东南亚的出口质量和欧洲段的回程路径。亚洲段晚高峰平均延迟下降 12 ms，欧洲段少了 15 至 25 ms 的绕行。这篇说明受影响的线路分组，以及哪些情况下需要手动换分组。</p>
+        <p class="small muted" style="margin:0">2026-03-22　·　约 11 分钟</p>
+      </div>
+    </article>
+<article class="pitem">
+      <a class="pimg" href="../news/client-430-release/"><img src="../assets/cover-client-release.jpg" width="1200" height="480" alt="客户端 4.3.0 发布：分流匹配换成前缀树，首次连接耗时降到 1.8 秒" loading="lazy"></a>
+      <div class="pbody">
+        <span class="tag c">版本更新</span>
+        <h3><a href="../news/client-430-release/">客户端 4.3.0 发布：分流匹配换成前缀树，首次连接耗时降到 1.8 秒</a></h3>
+        <p>这一版的改动几乎全在看不见的地方。分流规则匹配从逐条正则改为前缀树，Windows 端首次连接耗时从 3.0 秒降到 1.8 秒；安卓端修了三个导致后台被清理的问题。</p>
+        <p class="small muted" style="margin:0">2026-03-14　·　约 10 分钟</p>
+      </div>
+    </article>
+<article class="pitem">
+      <a class="pimg" href="../news/mode-choice/"><img src="../assets/cover-mode.jpg" width="1200" height="480" alt="规则、全局、TUN 三种模式到底怎么选：看流量走的是 TCP 还是 UDP" loading="lazy"></a>
+      <div class="pbody">
+        <span class="tag ">使用技巧</span>
+        <h3><a href="../news/mode-choice/">规则、全局、TUN 三种模式到底怎么选：看流量走的是 TCP 还是 UDP</a></h3>
+        <p>三种模式不是由弱到强的三档，它们管的根本不是同一件事。这篇用五个实际遇到的问题，说明每种模式的流量走向、什么时候会失效，以及为什么很多人开了加速器游戏还是卡。</p>
+        <p class="small muted" style="margin:0">2026-03-02　·　约 10 分钟</p>
+      </div>
+    </article>
+<article class="pitem">
+      <a class="pimg" href="../news/dns-troubleshoot/"><img src="../assets/cover-dns.jpg" width="1200" height="480" alt="网页能打开但内容错乱：一次典型的 DNS 解析污染复盘" loading="lazy"></a>
+      <div class="pbody">
+        <span class="tag ">排查记录</span>
+        <h3><a href="../news/dns-troubleshoot/">网页能打开但内容错乱：一次典型的 DNS 解析污染复盘</a></h3>
+        <p>工单里描述为「网站被墙了一半」的现象，实际是解析环节出了问题。本文完整复盘一次排查：如何用对比解析结果确认问题、为什么换线路无效，以及正确的处理方式。</p>
+        <p class="small muted" style="margin:0">2026-02-24　·　约 10 分钟</p>
+      </div>
+    </article>
+<article class="pitem">
+      <a class="pimg" href="../news/game-ping-guide/"><img src="../assets/cover-game.jpg" width="1200" height="480" alt="联机游戏延迟老是不稳：从 UDP 接管到无线信道的完整排查顺序" loading="lazy"></a>
+      <div class="pbody">
+        <span class="tag ">使用技巧</span>
+        <h3><a href="../news/game-ping-guide/">联机游戏延迟老是不稳：从 UDP 接管到无线信道的完整排查顺序</a></h3>
+        <p>游戏延迟问题有一半不是线路造成的。这篇按「有没有走线路 → 走的是不是对的线路 → 本地链路是否稳定」三层拆开，给出每一步的验证方法。</p>
+        <p class="small muted" style="margin:0">2026-02-15　·　约 9 分钟</p>
+      </div>
+    </article>
+<article class="pitem">
+      <a class="pimg" href="../news/streaming-4k/"><img src="../assets/cover-stream.jpg" width="1200" height="480" alt="4K 视频频繁降分辨率：带宽、线路与站点自适应策略的三重原因" loading="lazy"></a>
+      <div class="pbody">
+        <span class="tag ">使用技巧</span>
+        <h3><a href="../news/streaming-4k/">4K 视频频繁降分辨率：带宽、线路与站点自适应策略的三重原因</a></h3>
+        <p>看完一集 4K 剧消耗多少流量、为什么明明带宽够却还是降到 1080p、切换同地区不同机房到底有没有用——这篇把播放链路上的每个环节拆开说。</p>
+        <p class="small muted" style="margin:0">2026-02-06　·　约 9 分钟</p>
+      </div>
+    </article>
+<article class="pitem">
+      <a class="pimg" href="../news/router-openwrt/"><img src="../assets/cover-router.jpg" width="1200" height="480" alt="路由器装加速插件：从防火墙规则到 DNS 泄漏的六个坑" loading="lazy"></a>
+      <div class="pbody">
+        <span class="tag m">配置笔记</span>
+        <h3><a href="../news/router-openwrt/">路由器装加速插件：从防火墙规则到 DNS 泄漏的六个坑</a></h3>
+        <p>把加速放在网关层的想法很省事，但配置过程中有几个地方特别容易出错：防火墙的转发链要不要动、DNS 为什么没跟着走、硬件加速会不会绕过规则。逐条说明。</p>
+        <p class="small muted" style="margin:0">2026-01-29　·　约 10 分钟</p>
+      </div>
+    </article>
+<article class="pitem">
+      <a class="pimg" href="../news/overseas-office/"><img src="../assets/cover-office.jpg" width="1200" height="480" alt="远程办公接海外团队：视频会议、文件同步与代码仓库的流量差异" loading="lazy"></a>
+      <div class="pbody">
+        <span class="tag ">场景</span>
+        <h3><a href="../news/overseas-office/">远程办公接海外团队：视频会议、文件同步与代码仓库的流量差异</a></h3>
+        <p>同一套线路，为什么开会流畅但拉代码很慢？因为这三类流量对延迟、带宽和丢包敏感度完全不同。本文给出按用途拆分线路的配置建议。</p>
+        <p class="small muted" style="margin:0">2026-01-18　·　约 9 分钟</p>
+      </div>
+    </article>
+<article class="pitem">
+      <a class="pimg" href="../news/billing-rules/"><img src="../assets/cover-billing.jpg" width="1200" height="480" alt="计费规则说明：流量如何统计、超出后如何限速、暂停计时怎么算" loading="lazy"></a>
+      <div class="pbody">
+        <span class="tag c">公告</span>
+        <h3><a href="../news/billing-rules/">计费规则说明：流量如何统计、超出后如何限速、暂停计时怎么算</a></h3>
+        <p>把计费相关的口径一次写清：哪些流量计入、哪些不计入、超出额度后的具体限速水平、暂停计时的上下限，以及续费与套餐升级的折算方式。</p>
+        <p class="small muted" style="margin:0">2026-01-09　·　约 9 分钟</p>
+      </div>
+    </article>
+<article class="pitem">
+      <a class="pimg" href="../news/privacy-notes/"><img src="../assets/cover-privacy.jpg" width="1200" height="480" alt="我们记录了什么，又刻意没记录什么：日志范围的取舍" loading="lazy"></a>
+      <div class="pbody">
+        <span class="tag ">公告</span>
+        <h3><a href="../news/privacy-notes/">我们记录了什么，又刻意没记录什么：日志范围的取舍</a></h3>
+        <p>做加速服务绕不开日志这个话题。这篇说明我们保留哪四类数据、保留多久、为什么保留，以及明确不记录访问目标域名与页面内容的技术原因。</p>
+        <p class="small muted" style="margin:0">2026-01-02　·　约 9 分钟</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+<div class="adzone" role="complementary" aria-label="展示广告">
+  <span class="ad-tag">广告</span>
+  <a class="adbanner" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <img src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐横幅广告" referrerpolicy="no-referrer" width="1200" height="300" loading="lazy">
+    <span class="ad-copy"><b>Clash 机场推荐 · 宝贝云同源线路</b><i>三网优选 / 原生 IP / 全天中文客服，注册即送体验时长</i><em class="ad-go">前往查看 &rarr;</em></span>
+  </a>
+</div>
+
+<section class="sec tint"><div class="wrap">
+  <div class="sec-ttl"><p class="eyebrow">怎么读</p><h2>三类文章分别适合谁</h2></div>
+  <div class="rows c3">
+    <div class="box"><h3>线路公告</h3><p>关注分组调整、维护窗口与性能变化。如果你固定使用某个分组，这类文章要留意。</p></div>
+    <div class="box"><h3>版本更新</h3><p>说明每版改了什么、影响了哪些平台、要不要立刻升级。安全相关的小版本会单独标注。</p></div>
+    <div class="box"><h3>排查记录</h3><p>真实故障的复盘。比帮助中心的条目更详细，也更适合拿来对着自己的情况比对。</p></div>
+  </div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <p class="ct">宝贝云 · Baobei Cloud</p>
+        <p>宝贝云（baobeiyunjc.com.cn）是一项面向跨境办公、海外联机与流媒体访问的网络加速服务，自建中转线路覆盖亚洲、北美与欧洲主要区域，支持 Windows、macOS、Android、iOS、OpenWrt 路由器与主机端。</p>
+        <p class="small">客服电话：400-916-8270<br>客服邮箱：<a href="mailto:service@baobeiyunjc.com.cn">service@baobeiyunjc.com.cn</a></p>
+      </div>
+      <div><p class="ct">产品</p><ul>
+        <li><a href="../download/">全平台下载</a></li>
+        <li><a href="../features/">功能特性</a></li>
+        <li><a href="../pricing/">资费套餐</a></li>
+        <li><a href="../speedtest/">线路自检</a></li>
+        <li><a href="../status/">节点状态</a></li>
+      </ul></div>
+      <div><p class="ct">支持</p><ul>
+        <li><a href="../guide/">新手教程</a></li>
+        <li><a href="../support/">帮助中心</a></li>
+        <li><a href="../support/connect/">连不上排查</a></li>
+        <li><a href="../support/refund/">退款说明</a></li>
+        <li><a href="../contact/">联系我们</a></li>
+      </ul></div>
+      <div><p class="ct">关于</p><ul>
+        <li><a href="../about/">关于宝贝云</a></li>
+        <li><a href="../reviews/">用户反馈</a></li>
+        <li><a href="../news/">资讯中心</a></li>
+        <li><a href="../legal/terms/">服务条款</a></li>
+        <li><a href="../legal/privacy/">隐私政策</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-btm">
+      <span>&copy; <span id="year">2026</span> 宝贝云 baobeiyunjc.com.cn · 客户端当前版本 v4.3.0</span>
+      <span><a href="../sitemap.xml">网站地图</a> · <a href="../llms.txt">站点说明</a> · <a href="../legal/terms/">服务条款</a> · <a href="../legal/privacy/">隐私政策</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" type="button" aria-label="回到顶部">&uarr;</button>
+
+<div class="float" role="complementary" aria-label="悬浮广告">
+  <button class="float-x" type="button" aria-label="关闭悬浮广告">&times;</button>
+  <a class="float-a" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="float-tag">广告</span>
+    <b>3 天专线体验免费领</b>
+    <i>注册后自动发放，点击领取 &rarr;</i>
+  </a>
+</div>
+
+<div class="pop-mask" aria-hidden="true"></div>
+<div class="pop" role="dialog" aria-modal="false" aria-labelledby="popup-title" data-delay="900">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../assets/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer" data-fb="0">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/main.js" defer></script>
+</body>
+</html>

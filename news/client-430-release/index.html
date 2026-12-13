@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>客户端 4.3.0 更新说明 - 分流匹配重构与安卓后台保活修复</title>
+<meta name="description" content="宝贝云客户端 4.3.0 正式版更新说明：分流规则匹配从逐条正则改为前缀树，Windows 端首次连接耗时从 3.0 秒降到 1.8 秒，安卓端修复三个导致后台被清理的问题，另含界面与诊断报告的改动。">
+<meta name="keywords" content="客户端更新,4.3.0,前缀树分流,后台保活,加速器版本">
+<meta name="author" content="宝贝云官方站点">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="revisit-after" content="3 days">
+<link rel="canonical" href="https://baobeiyunjc.com.cn/news/client-430-release/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="宝贝云">
+<meta property="og:title" content="客户端 4.3.0 更新说明 - 分流匹配重构与安卓后台保活修复">
+<meta property="og:description" content="宝贝云客户端 4.3.0 正式版更新说明：分流规则匹配从逐条正则改为前缀树，Windows 端首次连接耗时从 3.0 秒降到 1.8 秒，安卓端修复三个导致后台被清理的问题，另含界面与诊断报告的改动。">
+<meta property="og:url" content="https://baobeiyunjc.com.cn/news/client-430-release/">
+<meta property="og:image" content="https://baobeiyunjc.com.cn/assets/cover-client-release.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="客户端 4.3.0 更新说明 - 分流匹配重构与安卓后台保活修复">
+<meta name="twitter:description" content="宝贝云客户端 4.3.0 正式版更新说明：分流规则匹配从逐条正则改为前缀树，Windows 端首次连接耗时从 3.0 秒降到 1.8 秒，安卓端修复三个导致后台被清理的问题，另含界面与诊断报告的改动。">
+<meta name="theme-color" content="#141a33">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<link rel="preload" as="style" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<meta property="article:published_time" content="2026-03-14">
+<meta property="article:modified_time" content="2026-03-16">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "宝贝云", "alternateName": "Baobei Cloud", "url": "https://baobeiyunjc.com.cn/", "logo": "https://baobeiyunjc.com.cn/assets/icon-512.png", "email": "service@baobeiyunjc.com.cn", "telephone": "400-916-8270", "foundingDate": "2020-05-18", "description": "宝贝云是面向跨境办公、海外联机与流媒体访问的网络加速服务提供商。", "contactPoint": {"@type": "ContactPoint", "telephone": "400-916-8270", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://baobeiyunjc.com.cn/"}, {"@type": "ListItem", "position": 2, "name": "资讯中心", "item": "https://baobeiyunjc.com.cn/news/"}, {"@type": "ListItem", "position": 3, "name": "版本更新", "item": "https://baobeiyunjc.com.cn/news/"}, {"@type": "ListItem", "position": 4, "name": "客户端 4.3.0 发布：分流匹配换成前缀树，首次连接耗时降到 1.8 秒", "item": "https://baobeiyunjc.com.cn/news/client-430-release/"}]}, {"@type": "NewsArticle", "headline": "客户端 4.3.0 发布：分流匹配换成前缀树，首次连接耗时降到 1.8 秒", "description": "宝贝云客户端 4.3.0 正式版更新说明：分流规则匹配从逐条正则改为前缀树，Windows 端首次连接耗时从 3.0 秒降到 1.8 秒，安卓端修复三个导致后台被清理的问题，另含界面与诊断报告的改动。", "datePublished": "2026-03-14", "dateModified": "2026-03-16", "image": ["https://baobeiyunjc.com.cn/assets/cover-client-release.jpg"], "author": {"@type": "Organization", "name": "宝贝云"}, "publisher": {"@type": "Organization", "name": "宝贝云", "logo": {"@type": "ImageObject", "url": "https://baobeiyunjc.com.cn/assets/icon-512.png"}}, "mainEntityOfPage": "https://baobeiyunjc.com.cn/news/client-430-release/", "articleSection": "版本更新", "inLanguage": "zh-CN", "wordCount": 2001}]}</script>
+</head>
+<body>
+<a id="top"></a>
+<header class="head">
+  <div class="topbar" role="complementary" aria-label="站点公告">
+    <span class="ad-tagline">广告</span>
+    <p>新用户注册即送 <b>3 天专线体验 + 2GB 流量</b>，一个账号覆盖 Windows / macOS / 安卓 / iOS / 路由器全平台。</p>
+    <a class="tb-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+    <button class="tb-close" type="button" aria-label="关闭公告栏">&times;</button>
+  </div>
+
+  <nav class="nav" aria-label="主导航"><div class="wrap head-in">
+    <a class="logo" href="/" aria-label="宝贝云首页"><img src="../../assets/logo.png" alt="宝贝云标识" width="34" height="34" fetchpriority="high"><span class="logo-tx">宝贝云<i>BAOBEI CLOUD</i></span></a>
+    <div class="menu" id="menu">
+      <a href="/">首页</a>
+      <a href="../../download/">下载中心</a>
+      <a href="../../features/">功能特性</a>
+      <a href="../../pricing/">资费套餐</a>
+      <a href="../../speedtest/">线路自检</a>
+      <a href="../../status/">节点状态</a>
+      <a href="../../guide/">使用教程</a>
+      <a href="../../news/" aria-current="page">资讯</a>
+      <a href="../../support/">帮助中心</a>
+      <a href="../../about/">关于</a>
+    </div>
+    <a class="menu-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费体验</a>
+    <button class="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div></nav>
+</header>
+<main id="main">
+<section class="phead"><div class="wrap">
+  <p class="kicker">版本更新</p>
+  <h1>客户端 4.3.0 发布：分流匹配换成前缀树，首次连接耗时降到 1.8 秒</h1>
+  <p>宝贝云客户端 4.3.0 正式版更新说明：分流规则匹配从逐条正则改为前缀树，Windows 端首次连接耗时从 3.0 秒降到 1.8 秒，安卓端修复三个导致后台被清理的问题，另含界面与诊断报告的改动。</p>
+</div></section>
+<div class="wrap"><nav class="crumb" aria-label="面包屑导航"><a href="/">首页</a><span aria-hidden="true">/</span><a href="../../news/">资讯中心</a><span aria-hidden="true">/</span><span aria-current="page">客户端 4.3.0 发布：分流匹配换成前缀树，首次连接耗时降到 1.8 秒</span></nav></div>
+<section class="sec"><div class="wrap article-wrap"><div class="art">
+  <figure class="cover"><img src="../../assets/cover-client-release.jpg" width="1200" height="480" alt="客户端 4.3.0 发布：分流匹配换成前缀树，首次连接耗时降到 1.8 秒" fetchpriority="high"></figure>
+  <p class="meta"><span>发布于 2026-03-14</span><span>更新于 2026-03-16</span><span>版本更新</span></p>
+  <div class="toc"><p>本文内容</p><ol><li>为什么先改匹配引擎</li><li>从正则列表到前缀树</li><li>安卓后台保活修了什么</li><li>诊断报告的三个新字段</li><li>升级建议</li><li>已知问题</li></ol></div>
+  <p>4.3.0 是今年的第二个正式版。改动集中在看不见的地方，界面上你能感觉到的变化只有三处：连接状态图标换了一个、线路列表支持按分组折叠、诊断报告多三个字段。剩下全是性能与稳定性。</p>
+
+<h2>为什么先改匹配引擎</h2>
+<p>分流规则匹配是客户端里调用最频繁的一段代码。每建立一个连接，就要判断目标域名属于直连还是走线路；页面加载时几十个请求几乎同时发起，这段代码一秒内可能被执行上百次。</p>
+<p>旧实现维护的是一份按顺序遍历的正则列表。规则条目在两万条左右时，平均每次匹配要遍历上千条才能命中，一次连接判断在低配设备上要花 3 到 5 毫秒。单个连接看不出来，但换成"打开一个有一百张图的页面"，就是几百毫秒的额外等待。</p>
+
+<h2>从正则列表到前缀树</h2>
+<p>新实现把域名规则建成前缀树：把域名按标签反转，"api.example.com" 变成 "com / example / api"，然后沿树查找。这样匹配耗时与规则总数基本无关，只与域名的层级深度有关。</p>
+<p>效果在低配设备上最明显：</p>
+<div class="tbl">
+<table>
+<thead><tr><th>指标</th><th>4.2.x</th><th>4.3.0</th><th>测试环境</th></tr></thead>
+<tbody>
+<tr><td>单次域名匹配（平均）</td><td>3.6 ms</td><td>0.2 ms</td><td>Win10 / 4 核 / 8G</td></tr>
+<tr><td>首次连接耗时</td><td>3.0 s</td><td>1.8 s</td><td>同上</td></tr>
+<tr><td>规则加载内存</td><td>86 MB</td><td>54 MB</td><td>同上</td></tr>
+<tr><td>页面首屏差异</td><td colspan="2">约 200 ms（百图页面）</td><td>同上</td></tr>
+</tbody>
+</table>
+</div>
+<p>代价是规则热更新变复杂了。前缀树重建需要 80 毫秒左右，所以现在改成在后台线程里构建，构建完成后原子替换引用，不会卡住正在进行的连接判断。</p>
+
+<h2>安卓后台保活修了什么</h2>
+<p>上一版在部分定制系统上会出现锁屏后连接中断。排查下来是三个独立问题叠加：</p>
+<ul>
+  <li><strong>前台服务被降级：</strong>某些系统在不显示常驻通知时会降级前台服务，我们补上了通知渠道的正确声明。</li>
+  <li><strong>网络监听丢失：</strong>唤醒后没有重新注册网络状态监听，导致切换 Wi-Fi 与移动数据后仍然使用旧接口。现在改为在每次唤醒时校验接口状态。</li>
+  <li><strong>心跳被压缩：</strong>系统在深度休眠时会批量延迟定时器，心跳间隔被拉长到失效阈值以上。改用心跳与唤醒锁配合，把间隔控制在系统允许的窗口内。</li>
+</ul>
+<p>修完之后仍然建议把客户端加入电池优化白名单。这不是完全之策，但能把中断概率降到可接受范围。具体操作方法在<a href="../../guide/#android">教程</a>里。</p>
+
+<h2>诊断报告的三个新字段</h2>
+<p>报告里新增了：<code>matched_rule</code>（该连接命中的具体分流规则）、<code>resolver_chain</code>（DNS 解析经过的每一跳）、<code>tun_stats</code>（TUN 网卡侧的实际收发计数）。</p>
+<p>第三个字段特别有用。以前判断"流量到底有没有走线路"只能靠对比测速，现在直接看网卡收发计数与线路侧计数是否对得上，一眼就能确认。</p>
+
+<h2>升级建议</h2>
+<ul>
+  <li>Windows 与 macOS 用户：建议升级。首次连接耗时与内存占用的改善在低配设备上很明显。</li>
+  <li>安卓用户：强烈建议升级，后台保活问题在 4.2.x 上无解，必须换版本。</li>
+  <li>iOS 用户：App Store 版本仍在审核队列，当前为 4.2.8，功能上不落后，可以等。</li>
+  <li>路由器插件：与本次改动无关，插件版本保持 2.9.1 不变。</li>
+</ul>
+
+<h2>已知问题</h2>
+<p>目前已知两个：在 Windows 上开启了"按进程分流"且进程名包含非 ASCII 字符时，规则列表显示为问号（不影响实际分流）；诊断报告在 macOS 13 上偶发缺少路由追踪段落，重新生成即可。两个都排在下一个小版本。</p>
+  <div class="endnote">
+    <p style="margin:0 0 8px"><strong>关于本文：</strong>文中涉及的延迟、流量与配置数据来自实际排查记录，不同地区与运营商的网络环境存在差异，具体表现请以自己设备的实测结果为准。</p>
+    <p style="margin:0">有问题需要进一步确认，可到<a href="../../contact/">联系我们</a>提交工单，附上客户端诊断报告会更快得到结论。</p>
+  </div>
+</div></div></section>
+<div class="adzone" role="complementary" aria-label="展示广告">
+  <span class="ad-tag">广告</span>
+  <a class="adbanner" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <img src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐横幅广告" referrerpolicy="no-referrer" width="1200" height="300" loading="lazy">
+    <span class="ad-copy"><b>Clash 机场推荐 · 宝贝云同源线路</b><i>三网优选 / 原生 IP / 全天中文客服，注册即送体验时长</i><em class="ad-go">前往查看 &rarr;</em></span>
+  </a>
+</div>
+
+<section class="sec tint"><div class="wrap">
+  <div class="sec-ttl"><p class="eyebrow">延伸</p><h2>相关文章</h2></div>
+  <div class="rows c3"><div class="box"><span class="tag">继续阅读</span><h3><a href="../../news/mode-choice/">规则、全局、TUN 三种模式到底怎么选</a></h3></div><div class="box"><span class="tag">继续阅读</span><h3><a href="../../news/dns-troubleshoot/">网页能打开但内容错乱：一次典型的 DNS 解析污染复盘</a></h3></div><div class="box"><span class="tag">继续阅读</span><h3><a href="../../news/game-ping-guide/">联机游戏延迟老是不稳：完整排查顺序</a></h3></div></div>
+  <p class="center" style="margin-top:24px"><a class="btn btn-l" href="../../news/">返回资讯中心 &rarr;</a></p>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <p class="ct">宝贝云 · Baobei Cloud</p>
+        <p>宝贝云（baobeiyunjc.com.cn）是一项面向跨境办公、海外联机与流媒体访问的网络加速服务，自建中转线路覆盖亚洲、北美与欧洲主要区域，支持 Windows、macOS、Android、iOS、OpenWrt 路由器与主机端。</p>
+        <p class="small">客服电话：400-916-8270<br>客服邮箱：<a href="mailto:service@baobeiyunjc.com.cn">service@baobeiyunjc.com.cn</a></p>
+      </div>
+      <div><p class="ct">产品</p><ul>
+        <li><a href="../../download/">全平台下载</a></li>
+        <li><a href="../../features/">功能特性</a></li>
+        <li><a href="../../pricing/">资费套餐</a></li>
+        <li><a href="../../speedtest/">线路自检</a></li>
+        <li><a href="../../status/">节点状态</a></li>
+      </ul></div>
+      <div><p class="ct">支持</p><ul>
+        <li><a href="../../guide/">新手教程</a></li>
+        <li><a href="../../support/">帮助中心</a></li>
+        <li><a href="../../support/connect/">连不上排查</a></li>
+        <li><a href="../../support/refund/">退款说明</a></li>
+        <li><a href="../../contact/">联系我们</a></li>
+      </ul></div>
+      <div><p class="ct">关于</p><ul>
+        <li><a href="../../about/">关于宝贝云</a></li>
+        <li><a href="../../reviews/">用户反馈</a></li>
+        <li><a href="../../news/">资讯中心</a></li>
+        <li><a href="../../legal/terms/">服务条款</a></li>
+        <li><a href="../../legal/privacy/">隐私政策</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-btm">
+      <span>&copy; <span id="year">2026</span> 宝贝云 baobeiyunjc.com.cn · 客户端当前版本 v4.3.0</span>
+      <span><a href="../../sitemap.xml">网站地图</a> · <a href="../../llms.txt">站点说明</a> · <a href="../../legal/terms/">服务条款</a> · <a href="../../legal/privacy/">隐私政策</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" type="button" aria-label="回到顶部">&uarr;</button>
+
+<div class="float" role="complementary" aria-label="悬浮广告">
+  <button class="float-x" type="button" aria-label="关闭悬浮广告">&times;</button>
+  <a class="float-a" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="float-tag">广告</span>
+    <b>3 天专线体验免费领</b>
+    <i>注册后自动发放，点击领取 &rarr;</i>
+  </a>
+</div>
+
+<div class="pop-mask" aria-hidden="true"></div>
+<div class="pop" role="dialog" aria-modal="false" aria-labelledby="popup-title" data-delay="900">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../../assets/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer" data-fb="0">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/main.js" defer></script>
+</body>
+</html>
